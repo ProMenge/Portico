@@ -30,9 +30,9 @@
 ```mermaid
 flowchart LR
   subgraph Browser
-    V[Visitor] -->|form + Turnstile token| RF[/request/]
-    C[Client] --> P[/portal/]
-    A[Admin] --> AD[/admin/]
+    V[Visitor] -->|form + Turnstile token| RF["/request"]
+    C[Client] --> P["/portal"]
+    A[Admin] --> AD["/admin"]
   end
 
   subgraph Vercel["Vercel · Next.js 16 (App Router)"]
@@ -40,8 +40,8 @@ flowchart LR
     RF --> SA[Server action<br/>zod · honeypot · rate limit]
     P --> RSC[Server Components]
     AD --> RSC
-    WH[/api/stripe/webhook/]
-    CR[/api/cron/keepalive/]
+    WH["/api/stripe/webhook"]
+    CR["/api/cron/keepalive"]
   end
 
   subgraph Supabase
