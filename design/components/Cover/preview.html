@@ -1,0 +1,37 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Portico</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--ground);color:var(--ink);overflow:hidden}
+.cover{position:relative;height:300px;overflow:hidden}
+.art{position:absolute;top:0;left:480px;width:480px;height:300px}
+.art svg{display:block;width:480px;height:300px}
+.v{fill:var(--verdigris)} .o{fill:var(--ochre)} .s{fill:var(--stone)} .k{fill:var(--ink)} .g{fill:var(--ground)}
+.rule{stroke:var(--line-strong);stroke-width:1}
+.words{position:absolute;left:var(--space-8);bottom:var(--space-8);max-width:440px}
+.name{margin:0;font-family:var(--font-display);font-size:112px;line-height:.92;font-weight:400;letter-spacing:-.03em;font-variation-settings:'opsz' 72}
+.tag{margin:var(--space-3) 0 0 4px;font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink-muted)}
+</style></head><body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 300">
+<!--
+  blocks      verdigris arch 96×244 (the brand, tallest) · ochre arch 96×196 · stone arch 96×148 · ink slab 96×292 bleeding off the right edge, cut by a ground doorway arch 48 wide — ≈ 34% of 960×300
+  arrangement a colonnade: four columns, space-4 gutters, bottoms on one line, uneven heights stepping down then the ink pier rising past the top
+  pattern     literal motif (the README's "arch-topped frames"): arches whose rx is half their width (radius-arch on the top corners only), plus three hairline courses in line-strong across the base like stone joints
+  scales      widths 96 (space-24), gutters 16 (space-4), doorway 48 (space-12), base inset 32 (space-8); arch tops = radius-arch
+-->
+<path class="v" d="M48 268V72a48 48 0 0 1 96 0v196z"/>
+<path class="o" d="M160 268V120a48 48 0 0 1 96 0v148z"/>
+<path class="s" d="M272 268V168a48 48 0 0 1 96 0v100z"/>
+<rect class="k" x="384" y="-24" width="96" height="292"/>
+<path class="g" d="M408 268V188a24 24 0 0 1 48 0v80z"/>
+<line class="rule" x1="0" y1="268.5" x2="480" y2="268.5"/>
+<line class="rule" x1="24" y1="280.5" x2="480" y2="280.5"/>
+<line class="rule" x1="48" y1="292.5" x2="480" y2="292.5"/>
+</svg>
+</div>
+<div class="words"><h1 class="name">Portico</h1><p class="tag">Operations for small service firms. A concept project.</p></div>
+</div>
+</body></html>

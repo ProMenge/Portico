@@ -1,0 +1,48 @@
+<!-- @dsCard group="Screens" height=1500 width=390 subtitle="Direction: public home, mobile 390px" -->
+<!doctype html><html><head><meta charset="utf-8"><title>Home — mobile</title>
+<style>
+.hero{padding:var(--space-8) var(--space-4) var(--space-12)}
+.hero h1{margin:var(--space-3) 0 var(--space-4);font-size:44px;line-height:46px}
+.hero p.lede{margin:0 0 var(--space-6);color:var(--ink-muted);font-size:17px;line-height:27px}
+.ctas{display:grid;gap:var(--space-2)}
+.scene{position:relative;margin-top:var(--space-12);height:300px}
+.scene .pt-colonnade{position:absolute;inset:0 0 0 0}
+.float{position:absolute;left:var(--space-4);right:var(--space-4);bottom:-24px;box-shadow:var(--shadow-2)}
+.services{padding:var(--space-16) var(--space-4) var(--space-12);background:var(--paper);border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:44px 1fr;gap:var(--space-3);padding:var(--space-6) 0;border-top:1px solid var(--line)}
+.svc .num{font-family:var(--font-display);font-size:28px;line-height:32px;color:var(--verdigris)}
+.svc h3{margin:0 0 4px;font-size:18px;line-height:26px}
+.svc p{margin:0;color:var(--ink-muted);font-size:15px;line-height:24px}
+.journal{padding:var(--space-12) var(--space-4);display:grid;gap:var(--space-8)}
+</style></head><body>
+<div class="pt-concept">Concept project · fictional business, sample data</div>
+<nav class="pt-nav"><a class="pt-wordmark" href="#"><svg viewBox="0 0 18 22" aria-hidden="true"><path class="col" fill-rule="evenodd" d="M0 22V9a9 9 0 0 1 18 0v13zM6 22v-8a3 3 0 0 1 6 0v8z"/></svg> Portico</a><button class="pt-btn pt-btn--quiet pt-btn--sm" aria-label="Menu">Menu</button></nav>
+<section class="hero">
+  <p class="pt-eyebrow pt-rise" style="--i:0">For law firms, agencies &amp; consultancies</p>
+  <h1 class="display-xl pt-rise" style="--i:1">Run the practice, not the inbox.</h1>
+  <p class="lede pt-rise" style="--i:2">One portal for intake, triage, client updates and payment. Every request arrives summarised and sorted, so your first reply is the right one.</p>
+  <div class="ctas pt-rise" style="--i:3"><a class="pt-btn pt-btn--primary" href="#">Start a request <span class="pt-arrow">→</span></a><a class="pt-btn pt-btn--secondary" href="#">Client login</a></div>
+  <div class="scene">
+    <div class="pt-colonnade">
+      <div class="pt-arch pt-rise" style="--i:3;aspect-ratio:auto;height:62%"></div>
+      <div class="pt-arch pt-arch--ochre pt-rise" style="--i:4;aspect-ratio:auto;height:100%"></div>
+      <div class="pt-arch pt-arch--stone pt-rise" style="--i:5;aspect-ratio:auto;height:80%"></div>
+    </div>
+    <div class="pt-card float pt-rise" style="--i:6">
+      <p class="pt-ledger__id" style="margin:0">REQ-0142 · <span class="pt-stamp pt-stamp--new" style="vertical-align:1px">New</span></p>
+      <div class="pt-margin" style="margin-top:12px;padding-top:12px"><span class="pt-margin__mark"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 16V7a7 7 0 0 1 14 0v9z"/></svg> Read by the assistant</span><p class="pt-margin__text" style="margin-bottom:0">Wants a <mark>fixed-fee lease review</mark> before Friday.</p></div>
+    </div>
+  </div>
+</section>
+<section class="services">
+  <p class="pt-eyebrow">Services</p>
+  <h2 class="display-md" style="margin:8px 0 var(--space-6)">Three ways we keep work moving</h2>
+  <div class="svc"><span class="num">I</span><div><h3>Intake &amp; triage</h3><p>A short form, a bot check, and an assistant that summarises and routes each request.</p></div></div>
+  <div class="svc"><span class="num">II</span><div><h3>Client workspace</h3><p>Two-step login. Each client sees their own requests, documents and status, nothing else.</p></div></div>
+  <div class="svc"><span class="num">III</span><div><h3>Billing</h3><p>Fixed-fee checkout links. Paid status updates itself.</p></div></div>
+</section>
+<section class="journal">
+  <div><p class="pt-eyebrow">Journal</p><h2 class="display-md" style="margin:8px 0 0">Notes on running a small practice</h2></div>
+  <a href="#" class="pt-article"><span class="pt-eyebrow">Operations · 6 min</span><h3 class="pt-article__title">Why your intake form is the most important page you own</h3><p class="pt-article__dek">Fewer fields, better triage, faster first replies.</p></a>
+</section>
+</body></html>

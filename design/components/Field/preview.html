@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=420 subtitle="Text, textarea, error, TOTP code" -->
+<!doctype html><html><head><meta charset="utf-8"><title>Field</title></head><body>
+<div class="pt-stage" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+  <div class="pt-stack" style="gap:20px">
+    <label class="pt-field"><span class="pt-field__label">Work email</span><input class="pt-input" type="email" placeholder="you@firm.com"></label>
+    <label class="pt-field pt-field--error"><span class="pt-field__label">Company</span><input class="pt-input" value=""><span class="pt-field__error">Tell us who the request is for.</span></label>
+    <label class="pt-field"><span class="pt-field__label">What do you need?</span><textarea class="pt-input">We need a review of a commercial lease before we sign on Friday.</textarea><span class="pt-field__hint">Plain words are fine. We read every request.</span></label>
+  </div>
+  <div class="pt-card pt-stack" style="align-content:start">
+    <p class="pt-eyebrow">Two-step verification</p>
+    <p class="title" style="margin:0">Enter the 6-digit code from your authenticator app</p>
+    <div class="pt-otp" role="group" aria-label="Authentication code">
+      <input inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" value="2" aria-label="Digit 3"><span class="pt-otp__gap"></span><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+    </div>
+    <button class="pt-btn pt-btn--primary">Verify</button>
+  </div>
+</div></body></html>

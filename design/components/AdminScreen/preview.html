@@ -1,0 +1,55 @@
+<!-- @dsCard group="Screens" height=820 width=1280 subtitle="Direction: admin requests view, desktop" -->
+<!doctype html><html><head><meta charset="utf-8"><title>Admin — desktop</title>
+<style>
+.shell{display:grid;grid-template-columns:232px 1fr 380px;min-height:820px}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:var(--space-6) var(--space-4);display:flex;flex-direction:column;gap:var(--space-8)}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side a{display:flex;justify-content:space-between;padding:8px 12px;border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;font-size:15px}
+.side a[aria-current]{background:var(--verdigris-soft);color:var(--verdigris);font-weight:600}
+.side .count{font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)}
+.main{padding:var(--space-8);display:grid;gap:var(--space-6);align-content:start}
+.head{display:flex;align-items:end;justify-content:space-between}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.detail{border-left:1px solid var(--line);background:var(--paper);padding:var(--space-8) var(--space-6);display:grid;gap:var(--space-6);align-content:start}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px 12px;font-size:14px;line-height:22px;margin:0}
+.kv dt{color:var(--ink-muted)} .kv dd{margin:0}
+.pt-ledger__row.sel{background:var(--stone)}
+</style></head><body>
+<div class="pt-concept">Concept project · fictional business, sample data</div>
+<div class="shell">
+  <aside class="side">
+    <a class="pt-wordmark" href="#" style="padding:0;font-size:22px;justify-content:flex-start"><svg viewBox="0 0 18 22" aria-hidden="true"><path class="col" fill-rule="evenodd" d="M0 22V9a9 9 0 0 1 18 0v13zM6 22v-8a3 3 0 0 1 6 0v8z"/></svg> Portico</a>
+    <div><p class="pt-eyebrow" style="padding:0 12px 8px">Workspace</p><ul>
+      <li><a href="#" aria-current="page">Requests <span class="count">12</span></a></li>
+      <li><a href="#">Clients <span class="count">31</span></a></li>
+      <li><a href="#">Payments</a></li>
+      <li><a href="#">Journal <span class="count">2 drafts</span></a></li>
+    </ul></div>
+    <div style="margin-top:auto;font-size:14px;color:var(--ink-muted)">Ada Reyes · Admin<br><span class="pt-mono">2FA on</span></div>
+  </aside>
+  <main class="main">
+    <div class="head"><div><p class="pt-eyebrow">Week of 15 Dec</p><h1 class="display-lg" style="margin:4px 0 0">Requests</h1></div><button class="pt-btn pt-btn--secondary pt-btn--sm">Export CSV</button></div>
+    <div class="metrics">
+      <div class="pt-card pt-metric pt-rise" style="--i:0"><p class="pt-eyebrow">New · 7 days</p><span class="pt-metric__value">38</span><span class="pt-metric__delta pt-metric__delta--up">+12% vs last week</span><div class="pt-bars" aria-hidden="true"><span style="height:40%"></span><span style="height:55%"></span><span style="height:30%"></span><span style="height:70%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:90%"></span></div></div>
+      <div class="pt-card pt-metric pt-rise" style="--i:1"><p class="pt-eyebrow">Median first reply</p><span class="pt-metric__value">3h 20m</span><span class="pt-metric__delta pt-metric__delta--up">−48m</span></div>
+      <div class="pt-card pt-metric pt-rise" style="--i:2"><p class="pt-eyebrow">Collected · Dec</p><span class="pt-metric__value">$14,280</span><span class="pt-metric__delta pt-metric__delta--down">2 payments failed</span></div>
+    </div>
+    <div class="pt-ledger-wrap"><div class="pt-ledger">
+      <div class="pt-ledger__head"><span>Ref</span><span>Request · client</span><span>Received</span><span>Status</span></div>
+      <a href="#" class="pt-ledger__row sel"><span class="pt-ledger__id">REQ-0142</span><span class="pt-ledger__title">Commercial lease review before Friday</span><span class="pt-ledger__meta">Hollis &amp; Vane Bakery</span><span class="pt-ledger__meta pt-mono">18 Dec 09:12</span><span class="pt-ledger__status"><span class="pt-stamp pt-stamp--new">New</span></span></a>
+      <a href="#" class="pt-ledger__row"><span class="pt-ledger__id">REQ-0141</span><span class="pt-ledger__title">Quarterly brand refresh, 3 deliverables</span><span class="pt-ledger__meta">Northbeam Dental</span><span class="pt-ledger__meta pt-mono">17 Dec 16:40</span><span class="pt-ledger__status"><span class="pt-stamp pt-stamp--review">In review</span></span></a>
+      <a href="#" class="pt-ledger__row"><span class="pt-ledger__id">REQ-0140</span><span class="pt-ledger__title">Employment contract template update</span><span class="pt-ledger__meta">Saltmarsh Studio</span><span class="pt-ledger__meta pt-mono">16 Dec 10:22</span><span class="pt-ledger__status"><span class="pt-stamp pt-stamp--failed">Payment failed</span></span></a>
+      <a href="#" class="pt-ledger__row"><span class="pt-ledger__id">REQ-0139</span><span class="pt-ledger__title">Pricing model workshop for 12 staff</span><span class="pt-ledger__meta">Ferro Logistics</span><span class="pt-ledger__meta pt-mono">15 Dec 11:03</span><span class="pt-ledger__status"><span class="pt-stamp pt-stamp--done">Paid</span></span></a>
+    </div></div>
+  </main>
+  <aside class="detail">
+    <div><p class="pt-ledger__id" style="margin:0">REQ-0142</p><h2 class="display-md" style="margin:4px 0 8px">Commercial lease review before Friday</h2><span class="pt-stamp pt-stamp--new">New</span></div>
+    <div class="pt-margin"><span class="pt-margin__mark"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 16V7a7 7 0 0 1 14 0v9z"/></svg> Read by the assistant</span>
+      <p class="pt-margin__text">A bakery owner wants a <mark>fixed-fee review of a 5-year retail lease</mark> before signing on Friday; main worry is the personal guarantee clause.</p>
+      <dl class="pt-margin__facts"><div><dt>Category</dt><dd>Contract review</dd></div><div><dt>Urgency</dt><dd>High</dd></div><div><dt>Confidence</dt><dd><span class="pt-confidence" aria-label="High"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></dd></div></dl>
+    </div>
+    <dl class="kv"><dt>From</dt><dd>Marina Okafor</dd><dt>Email</dt><dd class="pt-mono">marina@example.com</dd><dt>Budget</dt><dd>$800 – $1,500</dd></dl>
+    <div style="display:grid;gap:8px"><button class="pt-btn pt-btn--primary">Send payment link · $1,200</button><button class="pt-btn pt-btn--secondary">Mark in review</button></div>
+  </aside>
+</div>
+</body></html>
