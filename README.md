@@ -135,15 +135,14 @@ Everything below uses free plans. Do the steps in this order.
    ```bash
    npx supabase login
    npx supabase link --project-ref <your-project-ref>
-   npx supabase db push
+   npx supabase db push --remote --include-seed   # applies migrations and the sample data
    ```
-3. Load the sample data: open **SQL Editor**, paste the contents of `supabase/seed.sql`, and run it.
-4. **Authentication → URL Configuration**
+3. **Authentication → URL Configuration**
    - Site URL: `https://<your-app>.vercel.app`
    - Redirect URLs: `https://<your-app>.vercel.app/auth/callback`
-5. **Authentication → Sign In / Providers → Email**: leave email confirmation on.
-6. **Authentication → Multi-Factor**: make sure **TOTP** is enabled (it is on by default).
-7. Deploy the Edge Function and set its secrets:
+4. **Authentication → Sign In / Providers → Email**: leave email confirmation on.
+5. **Authentication → Multi-Factor**: make sure **TOTP** is enabled (it is on by default).
+6. Deploy the Edge Function and set its secrets:
    ```bash
    npx supabase functions deploy triage-request --no-verify-jwt
    npx supabase secrets set \
@@ -155,7 +154,7 @@ Everything below uses free plans. Do the steps in this order.
    ```
    `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided to Edge Functions automatically.
    The function enables Claude's server-side refusal fallback for Opus, Sonnet and Fable models; it is skipped for Haiku, which does not offer it.
-8. Copy from **Project Settings → API Keys**: the project URL, the **publishable** key and the **secret** key.
+7. Copy from **Project Settings → API Keys**: the project URL, the **publishable** key and the **secret** key.
 
 ### 2. Cloudflare Turnstile
 
