@@ -1,1 +1,32 @@
-{}
+{
+  "home-hero": {
+    "width": 1152,
+    "height": 1536,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoADTrI7EUk+qAD+6+pplb4YEQCaDtYR7amOjK2Hp1mOxSq2rZ2w+eY3IO9rb7V8ewU/f/ncQb5d0QAA"
+  },
+  "journal-billing": {
+    "width": 1728,
+    "height": 1152,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAsAA4BaJagCdAYs3vtAXLLsLgD+9XZwOVpOSL38cnkSAY4E1ZLAmCaUO9mptoOudFrxcGHHY8q+i+rmtrDkOpRAQaQE8R9qwAAA"
+  },
+  "journal-operations": {
+    "width": 1728,
+    "height": 1152,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOhxAAJ10wrG+1AAD+9XtzKzO7eONvoasuES4IY/J62PBx/Da2+GpHyqopPqM9sOHRwx/4qT8mVWNPUc4xoAA="
+  },
+  "journal-security": {
+    "width": 1728,
+    "height": 1152,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCHgWM/MKkAA/vWV07y1cy3I03NsPosj83llv/rZvk3pj62jIyyaM3MhLMhBZLnwm/+8H0CfqNpAAA=="
+  },
+  "request-door": {
+    "width": 1152,
+    "height": 1536,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwCsACHfVYS1crcAAP7ZZ8m7+xqdEu7/eX8/WrIZ/AixaWtsZU+P4e74LcA2WX7OuMQAAAA="
+  },
+  "services-niches": {
+    "width": 2048,
+    "height": 878,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAcAA4BaJZACdAEVTIRCs0AA/upWkmPe4hP6bFktstSwfWCt80pg12tPJ7b3di4Mbtvt6rF53S55FpYYQMinPtsXomqgEJ7y8dfSX/oAAA=="
+  }
+}

@@ -6,6 +6,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { grade } from './grade.mjs';
 import { candidates, loadImages, root } from './lib-candidates.mjs';
 
 const MAX_EDGE = 2048;
@@ -52,7 +53,7 @@ for (const { id, file, fromInbox } of jobs) {
   const fit = Math.min(src.width / aw, src.height / ah, MAX_EDGE / Math.max(aw, ah));
   const size = { width: Math.round(aw * fit), height: Math.round(ah * fit) };
   const out = path.join(outDir, `${id}.webp`);
-  const info = await sharp(file).resize({ ...size, fit: 'cover' }).webp({ quality: 82 }).toFile(out);
+  const info = await (await grade(file, spec.grade)).resize({ ...size, fit: 'cover' }).webp({ quality: 82 }).toFile(out);
   const blur = await sharp(out).resize(16).webp({ quality: 40 }).toBuffer();
   manifest[id] = { width: info.width, height: info.height, blurDataURL: `data:image/webp;base64,${blur.toString('base64')}` };
   if (fromInbox) await rm(file);

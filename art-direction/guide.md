@@ -1,30 +1,27 @@
 # Art direction: Portico
 
-Portico means a columned entrance, so **every picture is taken from a threshold**: the camera stands
-in a doorway, under an arch or at the edge of a desk, looking at someone's work. The subjects are the
-fictional small businesses that send requests in the demo data, and the desks that answer them.
-
-All images are AI-generated for a concept project. The businesses do not exist.
+Still life of paper on a dark plum wall: the requests a small firm receives, before anyone opens them.
+All images are AI-generated for a concept project.
 
 ## The look
-- **Light:** the first or last hour of a working day. Cool daylight outside, one warm lamp or oven
-  glow inside. Never night, never flash.
-- **Palette:** pale limestone, oxidised-copper green, ochre lamplight, dark walnut, ink black.
-  Green and ochre are the brand's two accents: one of them appears in each frame, never both loudly.
-- **Camera:** documentary, 35 or 50 mm, eye level, straight verticals. The door frame or an arch may
-  show at the edges. The subject sits in the lower two thirds, because arched frames crop the top corners.
-- **Finish:** fine film grain, soft contrast, lived-in surfaces. Real work left mid-task.
-- **People:** none, or one seen from behind or far away. No faces, no close-up hands.
+- **Subject:** envelopes, folded notes, index cards; at most one small object that names the topic
+  (keys for security, coins for billing, a file box for operations). One idea per picture.
+- **Setting:** matte dark aubergine wall or tabletop, `#291a2e`. Arched niches where the page is about arriving.
+- **Colour:** paper in the palette only: orange `#fa9442`, pink `#ffa6d9`, lilac `#bfabcc`. Brass is allowed for hardware.
+- **Light:** soft and directional from one side, with real shadows. Fine film grain.
+- **Camera:** 50 mm, straight on for walls and doors, slightly above for tabletops. Room around the subject.
+- **People:** none.
 
 ## Never
-- Readable text, logos, signs, brand names, screens with an interface on them.
-- Handshakes, suits around a table, gavels, scales of justice, padlocks, glowing data, laptops held up.
-- Recognisable real places. CGI gloss, HDR, lens flare, orange-and-teal grading.
+- Readable text, stamps, logos, screens. Handshakes, gavels, scales, padlocks, glowing data.
+- Offices, shops and other places: they do not say what the product does.
+- CGI gloss, HDR, lens flare, floating paper.
 
 ## Checking a candidate
-Reject it for: gibberish lettering, bent verticals, impossible furniture, extra limbs, a face, or a
-subject that the arch would cut off. Compare it with the images already approved: same photographer?
+Reject it for: lettering, bent verticals, impossible folds, an empty niche, or a paper colour from
+outside the palette. Compare it with the approved images: same photographer?
 
 ## How prompts work
-`prompts.json` holds one shared `style` block and one full scene per image. The generator joins them.
-Ids starting with `door-` match a business in `supabase/seed.sql`; keep them in step.
+`prompts.json` holds one shared `style` block and one scene per image; the generator joins them. `seed` is the
+approved candidate. The model drifts from exact colours, so `grade` lists small hue corrections that
+`npm run images:pick` applies on import (see `scripts/grade.mjs`).

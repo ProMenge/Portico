@@ -9,7 +9,7 @@ Local and free. Never switch to a paid image API unless the owner asks.
 
 1. Read `art-direction/guide.md`. Run `npm install` if `node_modules` is missing.
 2. Check ComfyUI at http://127.0.0.1:8188. If it is off, ask the owner to start `run_nvidia_gpu.bat` in the ComfyUI folder, or start it in the background.
-3. First run only: generate `--only door-bakery,door-cafe,home-arcade` and show them, so the look is approved before the rest.
+3. First run only: generate `--only home-hero,request-door,journal-billing` and show them, so the look is approved before the rest.
 4. `npm run images:local -- $ARGUMENTS` (3 candidates per image; safe to stop and resume).
 5. `npm run images:review`, then look at every sheet in `art-direction/.raw/local/sheets/`. Apply "Checking a candidate" from the guide. If none of an image's candidates pass, tighten its prompt and rerun it with `--more`.
 6. Show the owner your picks and the review page. Wait for approval.
