@@ -14,14 +14,14 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="grid gap-2 content-start text-[15px]">
-          <p className="pt-eyebrow">Site</p>
+          <p className="m-0 font-semibold">Site</p>
           <Link href="/services">Services</Link>
           <Link href="/journal">Journal</Link>
           <Link href="/request">Start a request</Link>
           <Link href="/portal">Client login</Link>
         </div>
         <div className="grid gap-2 content-start text-[15px]">
-          <p className="pt-eyebrow">Built with</p>
+          <p className="m-0 font-semibold">Built with</p>
           <span className="text-ink-muted">Next.js · Supabase · Stripe (test mode) · Cloudflare Turnstile · Claude</span>
           <div className="-ml-2"><ThemeToggle /></div>
         </div>

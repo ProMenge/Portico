@@ -1,6 +1,6 @@
 # Marginalia
 
-How the assistant speaks: a short note about a request, not a chat bubble. The arch mark with "Read by the assistant", the summary in Figtree 19px, then the facts: category, urgency, confidence (four pips). On public pages it sits on a `.pt-pale` panel.
+How the assistant speaks: a short note about a request, not a chat bubble. The arch mark with "Read by the assistant", the summary (Gloock on the admin request page, Figtree 19px in the smaller home panel), then the facts: category, urgency, confidence (four pips). It sits on a `.pt-pale` panel.
 
 - Summary is one or two sentences, third person, no hedging words, under 240 characters.
 - Category comes from the fixed list the Edge Function returns; never free text.

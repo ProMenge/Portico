@@ -47,23 +47,20 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
   return (
     <div className="grid gap-8">
-      <div>
-        <p className="pt-eyebrow pt-rise">Last 7 days</p>
-        <h1 className="display-lg pt-rise mt-2 mb-0" style={{ "--i": 1 } as React.CSSProperties}>Requests</h1>
-      </div>
+      <h1 className="display-lg pt-rise m-0">Requests</h1>
 
       {metrics && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Metric i={0} label="New · 7 days" value={String(metrics.new_7d)}
+          <Metric i={0} tint="orange" label="New this week" value={String(metrics.new_7d)}
             delta={change === null ? "No data last week" : `${change >= 0 ? "+" : "−"}${Math.abs(change)}% vs last week`}
             bars={metrics.daily} />
-          <Metric i={1} label="Median first reply" value={fmtMinutes(metrics.median_reply_minutes)} delta="Last 30 days" />
-          <Metric i={2} label="Collected this month" value={fmtMoney(metrics.collected_month_cents)}
+          <Metric i={1} tint="pale" label="Median first reply" value={fmtMinutes(metrics.median_reply_minutes)} delta="Last 30 days" />
+          <Metric i={2} tint="plum" label="Collected this month" value={fmtMoney(metrics.collected_month_cents)}
             delta={metrics.failed_month ? `${metrics.failed_month} payment${metrics.failed_month > 1 ? "s" : ""} failed` : "No failed payments"} />
           <div className="pt-card pt-rise grid content-start gap-2" style={{ "--i": 3 } as React.CSSProperties}>
-            <p className="pt-eyebrow">By category · 30 days</p>
+            <p className="pt-metric__label">By category, 30 days</p>
             {categories.slice(0, 5).map(([cat, n]) => (
-              <div key={cat} className="grid grid-cols-[1fr_auto] items-center gap-x-3 text-[14px] leading-5">
+              <div key={cat} className="grid grid-cols-[1fr_auto] items-center gap-x-3 body-sm">
                 <span className="truncate">{cat}</span>
                 <span className="pt-mono text-ink-muted">{n}</span>
                 <span className="col-span-2 h-1 rounded-full bg-stone">
@@ -81,20 +78,20 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <Link key={x.key} href={`/admin?f=${x.key}${term ? `&q=${encodeURIComponent(term)}` : ""}`}
               aria-current={x.key === filter.key ? "page" : undefined}
               className="no-underline [&[aria-current=page]>span]:border-accent [&[aria-current=page]>span]:bg-accent [&[aria-current=page]>span]:text-on-accent">
-              <span>{x.label}{x.key === "open" && metrics ? ` · ${metrics.open}` : ""}</span>
+              <span>{x.label}{x.key === "open" && metrics ? ` (${metrics.open})` : ""}</span>
             </Link>
           ))}
         </nav>
-        <form className="flex gap-2" role="search">
+        <form className="flex w-full gap-2 sm:w-auto" role="search">
           <input type="hidden" name="f" value={filter.key} />
           <label htmlFor="q" className="sr-only">Search requests</label>
-          <input id="q" name="q" defaultValue={term} placeholder="Search name, company, ref…" className="pt-input min-h-9 w-56 py-1.5" />
-          <button className="pt-btn pt-btn--secondary pt-btn--sm">Search</button>
+          <input id="q" name="q" defaultValue={term} placeholder="Search name, company, ref…" className="pt-input w-full min-w-0 sm:w-72" />
+          <button className="pt-btn pt-btn--secondary">Search</button>
         </form>
       </div>
 
       {rows?.length ? (
-        <Ledger hrefBase="/admin/requests" rows={rows.map((r) => ({ ...r, title: requestTitle(r), client: `${r.company ?? r.name}${r.ai_category ? ` · ${r.ai_category}` : ""}` }))} />
+        <Ledger hrefBase="/admin/requests" rows={rows.map((r) => ({ ...r, title: requestTitle(r), client: `${r.company ?? r.name}${r.ai_category ? `, ${r.ai_category}` : ""}` }))} />
       ) : (
         <EmptyState title={`No ${filter.key === "all" ? "" : STATUS_LABEL[(filter.statuses?.[0] ?? "new") as RequestStatus].toLowerCase() + " "}requests`}>
           Nothing matches this view.

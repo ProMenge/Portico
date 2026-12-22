@@ -14,7 +14,7 @@ export default async function PortalLayout({ children }: { children: React.React
           ...(viewer.role === "admin" ? [{ href: "/admin", label: "Admin" }] : []),
         ]}
       />
-      <main id="main" className="pt-container py-10 md:py-14">{children}</main>
+      <main id="main" className="pt-wide py-8 md:py-12">{children}</main>
     </>
   );
 }

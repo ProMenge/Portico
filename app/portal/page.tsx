@@ -21,12 +21,11 @@ export default async function PortalHome() {
     <div className="grid gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="pt-eyebrow pt-rise">Client area</p>
-          <h1 className="display-lg pt-rise mt-2 mb-0" style={{ "--i": 1 } as React.CSSProperties}>
+          <h1 className="display-lg pt-rise m-0" style={{ "--i": 1 } as React.CSSProperties}>
             {viewer?.fullName ? `Hello, ${viewer.fullName.split(" ")[0]}` : "Your requests"}
           </h1>
         </div>
-        <ButtonLink href="/request" arrow>New request</ButtonLink>
+        <ButtonLink href="/request">New request</ButtonLink>
       </div>
 
       {!viewer?.hasMfa && (

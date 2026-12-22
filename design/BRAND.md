@@ -21,7 +21,7 @@ The five colours come from Sanzo Wada's *A Dictionary of Color Combinations*. Ea
 
 - They are fills. Text on orange, pink, lilac and `pale` is `on-color` in both themes; text on plum and rust is `on-plum`.
 - Text uses `ink`, `ink-muted`, `accent` (headlines, links, current page) and `rust` (errors, always with a word).
-- `pale` is the assistant's panel. It stays pale in both themes, so what the assistant wrote is always easy to find. Use `.pt-pale`, which switches the text colours inside it.
+- `pale` is for the assistant and for the request form. It stays pale in both themes, so what the assistant wrote is always easy to find. Use `.pt-pale` (or `.pt-fill--orange`, `--pink`, `--lilac`), which switches the text and control colours inside it.
 - Two themes, **Day** (pale pink) and **Night** (plum), follow the system setting, with a manual toggle. Photos do not change.
 - Every text pair passes 4.5:1, and control borders and the focus ring pass 3:1, in both themes.
 
@@ -42,7 +42,7 @@ The five colours come from Sanzo Wada's *A Dictionary of Color Combinations*. Ea
 - Paper on a plum wall. Rules in `art-direction/guide.md`; every image is AI-generated and the site says so.
 - Public pages, the request form and sign-in only. The portal and admin have no photos.
 - One photo per section, `radius-md` corners, except the home hero, which runs to the edge of the page.
-- Never put text over a photo. The alt text says what is in the picture.
+- No text over a photo, except on the tall photo beside a form, where it sits on the darkened lower part. The alt text says what is in the picture.
 
 ## Motion
 

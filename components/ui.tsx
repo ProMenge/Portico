@@ -124,11 +124,11 @@ export function Marginalia({ triage }: { triage: Triage }) {
     rate_limited: "Daily summary limit reached. Read the request below.",
   };
   return (
-    <div className="pt-margin">
+    <div className="pt-margin pt-pale p-5 sm:p-7">
       <span className="pt-margin__mark"><AssistantMark /> Read by the assistant</span>
       {triage.ai_state === "done" && triage.ai_summary ? (
         <>
-          <p className="pt-margin__text">{triage.ai_summary}</p>
+          <p className="pt-margin__text pt-margin__text--large">{triage.ai_summary}</p>
           <dl className="pt-margin__facts">
             <div><dt>Category</dt><dd>{triage.ai_category}</dd></div>
             {triage.ai_urgency && <div><dt>Urgency</dt><dd>{URGENCY[triage.ai_urgency]}</dd></div>}

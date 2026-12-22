@@ -23,7 +23,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
         <input className="pt-input" id="password" name="password" type="password" required minLength={8}
           autoComplete={mode === "login" ? "current-password" : "new-password"} />
       </Field>
-      <Button type="submit" arrow disabled={pending}>
+      <Button type="submit" disabled={pending}>
         {pending ? "One moment…" : mode === "login" ? "Sign in" : "Create account"}
       </Button>
       <p className="m-0 text-[15px] text-ink-muted">
