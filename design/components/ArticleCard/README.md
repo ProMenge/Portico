@@ -1,6 +1,7 @@
 # ArticleCard
 
-A journal entry in the blog index: a 1px `ink` rule on top, eyebrow (topic · read time), the title in Newsreader 24px, one-line dek in `ink-muted`. The title turns `verdigris` on hover.
+A journal entry: a 3:2 cover, the title in Gloock 28px, a one-line dek, then topic and read time.
 
-- No thumbnails by default; the type carries the page.
+- The cover follows the topic (Operations, Security, Billing), so a new article always has one. See `coverFor` in `components/photo.tsx`.
 - Titles in sentence case, under 80 characters. Deks one sentence.
+- On hover the title is underlined and the cover moves slightly closer; no movement under reduced motion.
