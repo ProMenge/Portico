@@ -1,0 +1,95 @@
+{
+  "style": "Documentary photograph for a printed magazine essay about small businesses. Natural light in the first or last hour of the working day, cool daylight outside and a single warm light inside; muted palette of pale limestone, oxidised copper green, ochre lamplight and dark walnut. Full-frame camera, 35 mm lens, eye level, straight verticals, fine film grain, soft contrast, lived-in surfaces. Photorealistic. No readable text, no signs, no logos, no watermark, no faces.",
+  "images": [
+    {
+      "id": "door-bakery",
+      "aspect": "3:4",
+      "use": "Home colonnade; Hollis & Vane Bakery (REQ lease review)",
+      "prompt": "View through the open street door of a small neighbourhood bakery just before opening. Trays of dark-crusted loaves cooling on a steel rack in the lower half, a floured walnut worktop, warm oven glow from the back room, oxidised copper green painted door frame at the edges."
+    },
+    {
+      "id": "door-clinic",
+      "aspect": "3:4",
+      "use": "Home colonnade; Northbeam Dental (brand refresh)",
+      "prompt": "View from the doorway of a small dental clinic's empty waiting room at eight in the morning. Two simple walnut chairs, a tall window with pale curtains, a potted fern, sage green wall panelling, limestone floor, calm soft daylight."
+    },
+    {
+      "id": "door-cafe",
+      "aspect": "3:4",
+      "use": "Home colonnade; Kettle & Key Cafés (franchise question)",
+      "prompt": "View from the threshold of a narrow cafe before the first customers. Chairs still turned upside down on small round tables, a copper kettle steaming on the counter, one ochre glass pendant lamp lit, wet pavement light on a stone floor."
+    },
+    {
+      "id": "door-warehouse",
+      "aspect": "3:4",
+      "use": "Home colonnade; Ferro Logistics (pricing workshop)",
+      "prompt": "View through a tall arched loading door into a small old brick warehouse at first light. Neat stacks of plain cardboard parcels on pallets, a green hand pallet truck, dust in a low sunbeam, one worker far away seen from behind."
+    },
+    {
+      "id": "door-physio",
+      "aspect": "3:4",
+      "use": "Spare for the colonnade; Brandt Physio (one-page site)",
+      "prompt": "View from the doorway of a small new physiotherapy room not yet open. A plain treatment table with a folded linen towel, wooden wall bars, rolled green mats, a stepladder still in the corner, morning light through a frosted window."
+    },
+    {
+      "id": "home-arcade",
+      "aspect": "21:9",
+      "use": "Home: full-width band between sections",
+      "prompt": "A quiet limestone arcade along an old town street in early morning, seen from under the arches looking along the row. Small shopfronts behind each arch, one with a warm light already on, one oxidised copper green door ajar, wet stone paving, nobody around."
+    },
+    {
+      "id": "service-legal",
+      "aspect": "4:5",
+      "use": "Services: Legal",
+      "prompt": "A solicitor's desk by a tall window late in the afternoon, seen from the office doorway. A stack of paper contracts with blank tabs, a fountain pen on an open folder, a green glass desk lamp lit, dark walnut shelves of plain cloth-bound books behind."
+    },
+    {
+      "id": "service-creative",
+      "aspect": "4:5",
+      "use": "Services: Creative",
+      "prompt": "A design studio worktable seen from the doorway. Large sheets of plain coloured paper in green, ochre and cream, a steel ruler, a paper knife, colour swatches in a fan, prints of simple abstract shapes pinned to a pale wall, soft window light."
+    },
+    {
+      "id": "service-advisory",
+      "aspect": "4:5",
+      "use": "Services: Advisory",
+      "prompt": "A small round walnut meeting table after a conversation, seen from the doorway. Two empty chairs pushed back, two coffee cups, an open notebook with loose unreadable pencil marks, a limestone wall with a tall window, late sun across the table."
+    },
+    {
+      "id": "intake-counter",
+      "aspect": "4:5",
+      "use": "Request page: beside the form",
+      "prompt": "A stone reception counter inside an old building entrance. A brass desk bell, a wooden letter tray holding a few plain envelopes, a single ochre lamp, an arched doorway open to pale morning light behind."
+    },
+    {
+      "id": "login-passage",
+      "aspect": "3:4",
+      "use": "Sign-in pages: side panel",
+      "prompt": "A narrow limestone passage with a row of three receding arches, each with a closed oxidised copper green wooden door on one side. The last door stands slightly open with warm light spilling onto the stone floor. Symmetrical and calm."
+    },
+    {
+      "id": "journal-intake",
+      "aspect": "3:2",
+      "use": "Journal: intake form article",
+      "prompt": "A pile of unopened plain envelopes and handwritten notes spilling from a wire letter tray onto a walnut desk, seen from above at an angle, one envelope set apart in a clean patch of window light. The writing is too blurred to read."
+    },
+    {
+      "id": "journal-fees",
+      "aspect": "3:2",
+      "use": "Journal: fixed fees article",
+      "prompt": "A tailor's walnut worktop with a brass tape measure laid straight along a length of green wool cloth, chalk line and heavy shears beside it, one warm lamp, dark background."
+    },
+    {
+      "id": "journal-two-step",
+      "aspect": "3:2",
+      "use": "Journal: two-step login article",
+      "prompt": "Two doors in sequence in an old stone building: an open heavy green wooden outer door and, a few steps behind it, a second closed inner door with a brass lock, soft daylight between them."
+    },
+    {
+      "id": "journal-review",
+      "aspect": "3:2",
+      "use": "Journal: quarterly review article (draft)",
+      "prompt": "A long studio wall with four large blank sheets of paper pinned in a row, a wooden stool in front, low sun casting window shadows across the sheets, seen from the doorway."
+    }
+  ]
+}
