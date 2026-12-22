@@ -4,7 +4,7 @@
 
 > **Concept project.** Portico is not a real company and has no real clients.
 > Every person, request, article and payment in this repository and on the demo
-> site is invented. Stripe runs in test mode only, and the app refuses live keys.
+> site is invented, and the photos are AI-generated. Stripe runs in test mode only, and the app refuses live keys.
 > It was built as a portfolio piece to show a complete, secure full-stack build.
 
 ![Portico home page](docs/screenshots/home.png)

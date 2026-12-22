@@ -21,12 +21,12 @@ export function SiteNav() {
         ))}
       </div>
       <div className="flex items-center gap-2">
-        <Link className={`${buttonClass("primary", "sm")} hidden sm:inline-flex`} href="/request">
+        <Link className={`${buttonClass("primary", "sm")} pt-nav__cta hidden sm:inline-flex`} href="/request">
           Start a request
         </Link>
         {/* No-JS mobile menu */}
         <details className="md:hidden">
-          <summary className={`${buttonClass("quiet", "sm")} list-none [&::-webkit-details-marker]:hidden`}>Menu</summary>
+          <summary className={`${buttonClass("secondary", "sm")} list-none [&::-webkit-details-marker]:hidden`}>Menu</summary>
           <div className="pt-sheet">
             {[{ href: "/", label: "Home" }, ...LINKS, { href: "/request", label: "Start a request" }].map((l) => (
               <NavLink key={l.href} href={l.href}>{l.label}</NavLink>

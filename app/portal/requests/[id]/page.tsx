@@ -47,7 +47,7 @@ export default async function PortalRequest({ params, searchParams }: Props) {
       <ol className="m-0 grid list-none grid-cols-5 gap-2 p-0" aria-label="Progress">
         {TIMELINE.map((s, i) => (
           <li key={s} className="grid gap-2">
-            <span className={`h-1 rounded-full ${i <= step ? "bg-verdigris" : "bg-stone"}`} />
+            <span className={`h-1 rounded-full ${i <= step ? "bg-accent" : "bg-stone"}`} />
             <span className={`text-[12px] leading-4 ${i <= step ? "text-ink" : "text-ink-muted"}`}>{TIMELINE_LABEL[s]}</span>
           </li>
         ))}
@@ -78,7 +78,7 @@ export default async function PortalRequest({ params, searchParams }: Props) {
                   </Button>
                 </form>
               )}
-              {r.paid_at && <p className="pt-mono m-0 text-verdigris">Paid {fmtDateTime(r.paid_at)}</p>}
+              {r.paid_at && <p className="pt-mono m-0 text-accent">Paid {fmtDateTime(r.paid_at)}</p>}
             </>
           ) : (
             <p className="m-0 text-ink-muted">Not priced yet. You&rsquo;ll see a fixed fee here once we&rsquo;ve reviewed the request.</p>

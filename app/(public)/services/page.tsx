@@ -45,7 +45,7 @@ export default function ServicesPage() {
         {SERVICES.map((s, i) => (
           <article key={s.name} className="pt-card pt-rise flex flex-col gap-4" style={{ "--i": i + 2 } as React.CSSProperties}>
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-[28px] leading-8 text-verdigris">{s.n}</span>
+              <span className="font-display text-[28px] leading-8 text-accent">{s.n}</span>
               <span className="pt-mono text-ink-muted">{s.from}</span>
             </div>
             <div>
@@ -54,7 +54,7 @@ export default function ServicesPage() {
             </div>
             <ul className="m-0 grid list-none gap-2 border-t border-line p-0 pt-4 text-[15px] leading-6">
               {s.items.map((it) => (
-                <li key={it} className="flex gap-2"><span className="text-verdigris" aria-hidden="true">—</span>{it}</li>
+                <li key={it} className="flex gap-2"><span className="text-accent" aria-hidden="true">—</span>{it}</li>
               ))}
             </ul>
             <ButtonLink href={`/request?service=${s.name.toLowerCase()}`} variant="secondary" className="mt-auto" arrow>

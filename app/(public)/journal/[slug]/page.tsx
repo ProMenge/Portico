@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: Props) {
         </p>
         <h1 className="display-lg pt-rise mt-3 mb-4" style={{ "--i": 1 } as React.CSSProperties}>{article.title}</h1>
         {article.dek && (
-          <p className="pt-rise m-0 font-display text-[22px] italic leading-8 text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
+          <p className="pt-rise m-0 font-display text-[22px] leading-8 text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
             {article.dek}
           </p>
         )}

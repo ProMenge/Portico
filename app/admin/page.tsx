@@ -56,11 +56,10 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Metric i={0} label="New · 7 days" value={String(metrics.new_7d)}
             delta={change === null ? "No data last week" : `${change >= 0 ? "+" : "−"}${Math.abs(change)}% vs last week`}
-            tone={change !== null && change >= 0 ? "up" : undefined} bars={metrics.daily} />
+            bars={metrics.daily} />
           <Metric i={1} label="Median first reply" value={fmtMinutes(metrics.median_reply_minutes)} delta="Last 30 days" />
           <Metric i={2} label="Collected this month" value={fmtMoney(metrics.collected_month_cents)}
-            delta={metrics.failed_month ? `${metrics.failed_month} payment${metrics.failed_month > 1 ? "s" : ""} failed` : "No failed payments"}
-            tone={metrics.failed_month ? "down" : "up"} />
+            delta={metrics.failed_month ? `${metrics.failed_month} payment${metrics.failed_month > 1 ? "s" : ""} failed` : "No failed payments"} />
           <div className="pt-card pt-rise grid content-start gap-2" style={{ "--i": 3 } as React.CSSProperties}>
             <p className="pt-eyebrow">By category · 30 days</p>
             {categories.slice(0, 5).map(([cat, n]) => (
@@ -68,7 +67,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 <span className="truncate">{cat}</span>
                 <span className="pt-mono text-ink-muted">{n}</span>
                 <span className="col-span-2 h-1 rounded-full bg-stone">
-                  <span className="block h-1 rounded-full bg-verdigris" style={{ width: `${(n / catMax) * 100}%` }} />
+                  <span className="block h-1 rounded-full bg-accent" style={{ width: `${(n / catMax) * 100}%` }} />
                 </span>
               </div>
             ))}
@@ -81,7 +80,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           {FILTERS.map((x) => (
             <Link key={x.key} href={`/admin?f=${x.key}${term ? `&q=${encodeURIComponent(term)}` : ""}`}
               aria-current={x.key === filter.key ? "page" : undefined}
-              className="no-underline [&[aria-current=page]>span]:border-verdigris [&[aria-current=page]>span]:bg-verdigris [&[aria-current=page]>span]:text-on-verdigris">
+              className="no-underline [&[aria-current=page]>span]:border-accent [&[aria-current=page]>span]:bg-accent [&[aria-current=page]>span]:text-on-accent">
               <span>{x.label}{x.key === "open" && metrics ? ` · ${metrics.open}` : ""}</span>
             </Link>
           ))}

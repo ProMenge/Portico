@@ -78,7 +78,7 @@ export function MfaFlow({ next, required }: { next: string; required: boolean })
               <img src={enrol.qr} alt="QR code for your authenticator app" width={180} height={180} className="rounded-sm bg-white p-2" />
               <details className="w-full text-center">
                 <summary className="cursor-pointer text-[14px] text-ink-muted">Can&rsquo;t scan? Enter the key by hand</summary>
-                <code className="pt-mono mt-2 block break-all rounded-xs bg-stone p-2">{enrol.secret}</code>
+                <code className="pt-mono mt-2 block break-all rounded-sm bg-stone p-2">{enrol.secret}</code>
               </details>
             </div>
           )}

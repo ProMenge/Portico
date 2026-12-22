@@ -66,7 +66,7 @@ export default async function AdminRequest({ params, searchParams }: Props) {
             <p className="pt-eyebrow">Fixed fee</p>
             {r.price_cents && <span className="pt-metric__value">{fmtMoney(r.price_cents, r.currency)}</span>}
             {r.paid_at ? (
-              <p className="pt-mono m-0 text-verdigris">Paid {fmtDateTime(r.paid_at)}</p>
+              <p className="pt-mono m-0 text-accent">Paid {fmtDateTime(r.paid_at)}</p>
             ) : (
               <form action={updateRequest} className="grid gap-2">
                 <input type="hidden" name="id" value={r.id} />

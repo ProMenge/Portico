@@ -26,7 +26,7 @@ export default async function EditArticle({ params, searchParams }: Props) {
       <h1 className="display-lg m-0">Edit article</h1>
       <ArticleEditor key={`${article.id}-${saved ?? ""}`} article={article} saved={saved} />
       <details className="border-t border-line pt-6">
-        <summary className="pt-btn pt-btn--quiet pt-btn--sm -ml-2 cursor-pointer list-none text-brick">Delete article…</summary>
+        <summary className="pt-btn pt-btn--quiet pt-btn--sm -ml-2 cursor-pointer list-none text-rust">Delete article…</summary>
         <form action={deleteArticle} className="mt-3 flex flex-wrap items-center gap-3">
           <input type="hidden" name="id" value={article.id} />
           <span className="text-[15px]">This can&rsquo;t be undone.</span>
