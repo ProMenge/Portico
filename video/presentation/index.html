@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Portico: run the practice, not the inbox</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-600.woff2") format("woff2"); font-weight: 600; }
+      :root { --night: #2a1328; --deep: #1d0b1c; --field: #200e1e; --text: #fff2f9; --muted: #dcc3d6; --orange: #fa9442; --pink: #ffa6d9; --lilac: #bfabcc; --plum: #6b2e63; --pale: #ffd9ee; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--text); font-family: "Figtree", sans-serif; }
+      .clip { position: absolute; inset: 0; }
+      .bg { position: absolute; inset: 0; }
+      .line { display: block; overflow: hidden; padding: 0.06em 0.05em 0.24em 0; margin-bottom: -0.3em; white-space: nowrap; }
+      .line > span { display: block; }
+      h1, h2 { font-family: "Gloock", serif; font-weight: 400; letter-spacing: -0.02em; }
+      h2 { font-size: 92px; line-height: 1.04; }
+      .side { position: absolute; left: 96px; top: 150px; width: 640px; }
+      .note { position: absolute; left: 96px; bottom: 96px; width: 430px; font-size: 32px; line-height: 1.32; text-wrap: balance; }
+      .on-color { color: var(--night); }
+      .brand { display: flex; align-items: center; gap: 18px; font-family: "Gloock", serif; font-size: 52px; }
+      .arch { width: 38px; height: 46px; border-radius: 19px 19px 0 0; background: var(--orange); position: relative; }
+      .arch::after { content: ""; position: absolute; left: 12px; bottom: 0; width: 14px; height: 24px; border-radius: 7px 7px 0 0; background: var(--night); }
+
+      #s3 h2 { font-size: 80px; }
+
+      /* Screens: content is laid out in the app's own CSS pixels, then scaled */
+      .stage { position: absolute; left: 624px; top: 150px; width: 1200px; height: 750px; border-radius: 20px; overflow: hidden; background: var(--night); }
+      .cam { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
+      .cam img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
+      .crop { position: absolute; overflow: hidden; }
+      .crop img { position: absolute; max-width: none; }
+      .phone { position: absolute; top: 62px; width: 488px; height: 956px; border: 10px solid var(--deep); border-radius: 60px; overflow: hidden; background: var(--night); }
+      .screen { position: absolute; left: 0; top: 0; width: 390px; height: 780px; transform: scale(1.2); transform-origin: 0 0; }
+      .pan { position: absolute; left: 0; top: 0; width: 390px; }
+      .pan > img:not(.typed) { display: block; position: absolute; left: 0; top: 0; width: 390px; }
+      .typed { position: absolute; }
+      .tap { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(250, 148, 66, 0.55); border: 2px solid #fff; opacity: 0; }
+      .ring { position: absolute; border: 3px solid var(--orange); border-radius: 14px; opacity: 0; }
+      .cover { position: absolute; background: var(--pale); transform-origin: right; }
+
+      #s1 .photo, #s7 .photo { position: absolute; right: 0; top: 0; width: 810px; height: 1080px; overflow: hidden; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #s1 .brand, #s7 .brand { position: absolute; left: 96px; top: 84px; }
+      #s1 h1 { position: absolute; left: 96px; top: 290px; font-size: 138px; line-height: 1.02; color: var(--pink); }
+      #s1 .lead { position: absolute; left: 96px; top: 770px; width: 850px; font-size: 38px; line-height: 1.32; }
+      .concept { position: absolute; left: 96px; bottom: 84px; font-size: 28px; color: var(--muted); }
+      .pill { display: inline-block; padding: 8px 20px; margin-right: 16px; border-radius: 99px; background: var(--pale); color: var(--night); font-weight: 600; }
+
+      #s6 h2 { position: absolute; left: 96px; top: 84px; color: var(--pink); }
+      .door { position: absolute; top: 330px; width: 408px; height: 654px; border-radius: 204px 204px 20px 20px; padding: 236px 36px 0; }
+      .door b { display: block; font-family: "Gloock", serif; font-weight: 400; font-size: 64px; }
+      .door p { margin-top: 20px; font-size: 32px; line-height: 1.32; text-wrap: balance; }
+
+      #s7 h1 { position: absolute; left: 96px; top: 270px; font-size: 138px; line-height: 1.02; color: var(--pink); }
+      #s7 .url { position: absolute; left: 96px; top: 640px; padding: 22px 40px; border-radius: 99px; background: var(--orange); color: var(--night); font-size: 38px; font-weight: 600; white-space: nowrap; }
+      #s7 .by { position: absolute; left: 96px; top: 770px; font-size: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080" data-fps="30">
+      <section id="s1" class="clip" data-start="0" data-duration="6.7" data-track-index="0">
+        <div class="photo"><img src="assets/home-hero.webp" alt="" /></div>
+        <div class="brand"><i class="arch"></i>Portico</div>
+        <h1><span class="line"><span>Run the</span></span><span class="line"><span>practice,</span></span><span class="line"><span>not the inbox.</span></span></h1>
+        <p class="lead">Requests, clients and fixed-fee payments in one portal for small service firms.</p>
+        <div class="concept"><span class="pill">Concept project</span>Fictional firm, sample data, AI-generated images</div>
+      </section>
+
+      <section id="s2" class="clip" data-start="6" data-duration="10.7" data-track-index="1">
+        <div class="bg" style="background: var(--pale)"></div>
+        <div class="side on-color" style="width: 900px"><h2 style="font-size: 138px; color: var(--plum)"><span class="line"><span>A client</span></span><span class="line"><span>asks.</span></span></h2></div>
+        <p class="note on-color" style="width: 620px">A bakery owner needs a lease reviewed before Friday. The form takes about two minutes.</p>
+        <div class="phone" style="left: 1180px"><div class="screen"><div class="pan" id="form">
+          <img src="assets/shots/form-blank.jpg" alt="" data-layout-allow-overflow />
+          <img class="typed" id="form-1" src="assets/shots/typed/form-1.jpg" alt="" style="left: 46px; top: 402px; width: 200px; height: 34px" />
+          <img class="typed" id="form-2" src="assets/shots/typed/form-2.jpg" alt="" style="left: 46px; top: 507px; width: 220px; height: 34px" />
+          <img class="typed" id="form-3" src="assets/shots/typed/form-3.jpg" alt="" style="left: 46px; top: 641px; width: 220px; height: 34px" />
+          <img class="typed" id="form-4" src="assets/shots/typed/form-4.jpg" alt="" style="left: 46px; top: 772px; width: 270px; height: 40px" />
+          <img class="typed" id="form-5" src="assets/shots/typed/form-5.jpg" alt="" style="left: 48px; top: 1073px; width: 292px; height: 24px" />
+          <img class="typed" id="form-6" src="assets/shots/typed/form-6.jpg" alt="" style="left: 48px; top: 1097px; width: 292px; height: 24px" />
+          <img class="typed" id="form-7" src="assets/shots/typed/form-7.jpg" alt="" style="left: 48px; top: 1121px; width: 292px; height: 24px" />
+          <img class="typed" id="form-8" src="assets/shots/typed/form-8.jpg" alt="" style="left: 48px; top: 1145px; width: 292px; height: 24px" />
+          <img class="typed" id="form-9" src="assets/shots/typed/form-9.jpg" alt="" style="left: 48px; top: 1169px; width: 292px; height: 24px" />
+          <img class="typed" id="form-10" src="assets/shots/typed/form-10.jpg" alt="" style="left: 48px; top: 1193px; width: 280px; height: 12px" />
+          <i class="tap" id="tap-send" style="left: 113px; top: 1307px"></i>
+        </div></div></div>
+      </section>
+
+      <section id="s3" class="clip" data-start="16" data-duration="11.7" data-track-index="0">
+        <div class="bg" style="background: var(--orange)"></div>
+        <div class="side on-color"><h2><span class="line"><span>Summarised</span></span><span class="line"><span>and sorted</span></span><span class="line"><span>before</span></span><span class="line"><span>anyone</span></span><span class="line"><span>opens it.</span></span></h2></div>
+        <p class="note on-color" id="n3a">The request lands at the top of the ledger.</p>
+        <p class="note on-color" id="n3b">Claude writes the summary and sets category and urgency.</p>
+        <div class="stage"><div class="cam" id="cam3">
+          <div id="ledger" class="bg"><img src="assets/shots/admin-after.jpg" alt="" /><i class="ring" id="ring-row" style="left: 58px; top: 644px; width: 1324px; height: 70px"></i>
+            <div class="crop" id="old-rows" style="left: 49px; top: 643px; width: 1342px; height: 257px"><img src="assets/shots/admin-before.jpg" alt="" style="left: -49px; top: -643px" /></div>
+            <i class="tap" id="tap-row" style="left: 300px; top: 679px"></i></div>
+          <div id="detail" class="bg"><img src="assets/shots/request-pending.jpg" alt="" /><div id="read" class="bg"><img src="assets/shots/request-read.jpg" alt="" />
+            <i class="cover" style="left: 72px; top: 499px; width: 660px; height: 39px"></i><i class="cover" style="left: 72px; top: 538px; width: 660px; height: 37px"></i><i class="cover" style="left: 72px; top: 575px; width: 660px; height: 41px"></i><i class="cover" style="left: 72px; top: 624px; width: 660px; height: 32px"></i></div></div>
+        </div></div>
+      </section>
+
+      <section id="s4" class="clip" data-start="27" data-duration="9.7" data-track-index="1">
+        <div class="bg" style="background: var(--lilac)"></div>
+        <div class="side on-color"><h2><span class="line"><span>Priced in</span></span><span class="line"><span>one step.</span></span></h2></div>
+        <p class="note on-color" id="n4a">Set a fixed fee and send it.</p>
+        <p class="note on-color" id="n4b">The status moves to Awaiting payment.</p>
+        <div class="stage"><div class="cam" id="cam4">
+          <img src="assets/shots/request-read.jpg" alt="" />
+          <i id="hint" style="position: absolute; left: 912px; top: 602px; width: 120px; height: 34px; background: var(--field)"></i>
+          <div class="crop" id="price" style="left: 912px; top: 602px; width: 60px; height: 34px"><img src="assets/shots/request-price.jpg" alt="" style="left: -912px; top: -602px" /></div>
+          <img id="priced" src="assets/shots/request-priced.jpg" alt="" />
+          <i class="tap" id="tap-price" style="left: 1304px; top: 619px"></i>
+          <i class="ring" id="ring-stamp" style="left: 42px; top: 380px; width: 162px; height: 42px; border-radius: 99px"></i>
+        </div></div>
+      </section>
+
+      <section id="s5" class="clip" data-start="36" data-duration="10.7" data-track-index="0">
+        <div class="bg" style="background: var(--plum)"></div>
+        <div class="side"><h2><span class="line"><span>Two-step</span></span><span class="line"><span>sign-in.</span></span></h2><h2 id="h5b" style="margin-top: 24px; color: var(--pink)"><span class="line"><span>Paid by</span></span><span class="line"><span>card.</span></span></h2></div>
+        <p class="note" id="n5a">Clients see only their own requests.</p>
+        <p class="note" id="n5b">Checkout runs on Stripe, in test mode. A signed webhook marks it Paid.</p>
+        <div class="phone" id="ph-code" style="left: 780px"><div class="screen">
+          <div class="pan" id="code"><img src="assets/shots/code-blank.jpg" alt="" data-layout-allow-overflow />
+          <img class="typed" id="code-1" src="assets/shots/typed/code-1.jpg" alt="" style="left: 26px; top: 427px; width: 32px; height: 40px" />
+          <img class="typed" id="code-2" src="assets/shots/typed/code-2.jpg" alt="" style="left: 78px; top: 427px; width: 32px; height: 40px" />
+          <img class="typed" id="code-3" src="assets/shots/typed/code-3.jpg" alt="" style="left: 130px; top: 427px; width: 32px; height: 40px" />
+          <img class="typed" id="code-4" src="assets/shots/typed/code-4.jpg" alt="" style="left: 198px; top: 427px; width: 32px; height: 40px" />
+          <img class="typed" id="code-5" src="assets/shots/typed/code-5.jpg" alt="" style="left: 250px; top: 427px; width: 32px; height: 40px" />
+          <img class="typed" id="code-6" src="assets/shots/typed/code-6.jpg" alt="" style="left: 302px; top: 427px; width: 32px; height: 40px" />
+          <img class="typed" id="code-7" src="assets/shots/typed/code-7.jpg" alt="" style="left: 20px; top: 495px; width: 350px; height: 60px" /></div></div></div>
+        <div class="phone" id="ph-pay" style="left: 1336px"><div class="screen">
+          <div class="pan" id="due"><img src="assets/shots/portal-due.jpg" alt="" data-layout-allow-overflow /><i class="tap" id="tap-pay" style="left: 195px; top: 1198px"></i></div>
+          <div class="crop" id="paid" style="left: 0; top: 0; width: 390px; height: 780px"><img src="assets/shots/portal-paid.jpg" alt="" style="left: 0; top: 0; width: 390px" data-layout-allow-overflow /></div></div></div>
+      </section>
+
+      <section id="s6" class="clip" data-start="46" data-duration="8.7" data-track-index="1">
+        <div class="bg" style="background: var(--night)"></div>
+        <h2><span class="line"><span>Built end to end.</span></span></h2>
+        <div class="door on-color" style="left: 96px; background: var(--orange)"><b>Next.js</b><p>Public site, client area and admin in one app, on Vercel.</p></div>
+        <div class="door" style="left: 536px; background: var(--plum)"><b>Supabase</b><p>Postgres with row-level security, sign-in and two-step codes.</p></div>
+        <div class="door on-color" style="left: 976px; background: var(--lilac)"><b>Stripe</b><p>Checkout in test mode, confirmed by a signed webhook.</p></div>
+        <div class="door on-color" style="left: 1416px; background: var(--pink)"><b>Claude</b><p>Summary, category and urgency, checked against a schema.</p></div>
+      </section>
+
+      <section id="s7" class="clip" data-start="54" data-duration="6" data-track-index="0">
+        <div class="bg" style="background: var(--night)"></div>
+        <div class="photo"><img src="assets/request-door.webp" alt="" /></div>
+        <div class="brand"><i class="arch"></i>Portico</div>
+        <h1><span class="line"><span>Concept</span></span><span class="line"><span>project. Try it.</span></span></h1>
+        <div class="url">portico-indol-eight.vercel.app</div>
+        <p class="by">Designed and built by Frederico Menge</p>
+        <div class="concept">Fictional firm, sample data, AI-generated images</div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const out = "expo.out", io = "power3.inOut";
+      const rise = (sel, at, stagger = 0.1) => tl.fromTo(sel, { yPercent: 125 }, { yPercent: 0, duration: 1, ease: out, stagger }, at);
+      const fade = (sel, at, stagger = 0) => tl.fromTo(sel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger }, at);
+      const hide = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3, ease: "power1.in" }, at);
+      const tap = (sel, at) => {
+        tl.fromTo(sel, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, at);
+        tl.to(sel, { scale: 0.75, duration: 0.12 }, at + 0.4);
+        tl.to(sel, { scale: 1.7, opacity: 0, duration: 0.35, ease: "power2.out" }, at + 0.52);
+      };
+      // Each scene slides over the last one, which stays put underneath
+      const enter = (id, at) => { gsap.set(id, { zIndex: Number(id.slice(2)) }); tl.fromTo(id, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: io }, at); };
+      // Camera: put app point (x, y) in the middle of the stage at a given scale, without leaving the screen
+      const view = (scale, x, y) => ({ scale, x: Math.min(0, Math.max(1200 - 1440 * scale, 600 - x * scale)), y: Math.min(0, Math.max(750 - 900 * scale, 375 - y * scale)) });
+      const wide = view(1200 / 1440, 0, 0);
+      // Typing: crops of the filled-in capture, uncovered in steps over the blank one
+      const type = (id, at, dur) => tl.fromTo(id, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: `steps(${Math.max(1, Math.round(dur * 26))})` }, at);
+
+      // 1 Opening. The first frame already says "Concept project"
+      tl.fromTo("#s1 .photo img", { scale: 1.2 }, { scale: 1, duration: 6.7, ease: "power1.out" }, 0);
+      fade("#s1 .lead", 0.6);
+
+      // 2 A client asks
+      enter("#s2", 6);
+      rise("#s2 h2 .line > span", 6.4);
+      fade("#s2 .note", 7);
+      tl.fromTo("#s2 .phone", { y: 220 }, { y: 0, duration: 1.1, ease: out }, 6.3);
+      tl.fromTo("#form", { y: 0 }, { y: -290, duration: 0.8, ease: io }, 7.4);
+      type("#form-1", 8.1, 0.5);
+      type("#form-2", 8.7, 0.6);
+      type("#form-3", 9.4, 0.6);
+      tl.to("#form", { y: -660, duration: 0.9, ease: io }, 10);
+      type("#form-4", 10.5, 0.04);
+      for (let i = 0; i < 5; i++) type("#form-" + (5 + i), 11.0 + i * 0.62, 0.62);
+      type("#form-10", 14.1, 0.3);
+      tap("#tap-send", 14.7);
+
+      // 3 The ledger and the note that writes itself
+      enter("#s3", 16);
+      rise("#s3 h2 .line > span", 16.4, 0.08);
+      fade("#n3a", 17);
+      tl.set("#cam3", wide, 0);
+      tl.to("#cam3", { ...view(1.3, 460, 740), duration: 1.2, ease: io }, 17);
+      tl.fromTo("#old-rows", { y: 0 }, { y: 72, duration: 0.7, ease: io }, 18.2);
+      tl.to("#ring-row", { opacity: 1, duration: 0.3 }, 18.8);
+      tap("#tap-row", 19.7);
+      tl.fromTo("#detail", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 20.5);
+      tl.to("#cam3", { ...view(1.3, 456, 480), duration: 1.2, ease: io }, 20.5);
+      hide("#n3a", 20.6);
+      fade("#n3b", 21);
+      tl.fromTo("#read", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 22);
+      document.querySelectorAll("#read .cover").forEach((c, i) => tl.fromTo(c, { scaleX: 1 }, { scaleX: 0, duration: 0.75, ease: "none" }, 22.4 + i * 0.75));
+
+      // 4 The price
+      enter("#s4", 27);
+      rise("#s4 h2 .line > span", 27.4);
+      fade("#n4a", 28);
+      tl.set("#cam4", wide, 0);
+      tl.set("#hint, #priced", { opacity: 0 }, 0);
+      tl.to("#cam4", { ...view(1.7, 1140, 590), duration: 1.1, ease: io }, 27.9);
+      tl.set("#hint", { opacity: 1 }, 29.3);
+      tl.fromTo("#price", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "steps(4)" }, 29.3);
+      tap("#tap-price", 30.4);
+      tl.to("#priced", { opacity: 1, duration: 0.35 }, 31.1);
+      hide("#n4a", 31.1);
+      fade("#n4b", 31.5);
+      tl.to("#cam4", { ...wide, duration: 1.2, ease: io }, 32.4);
+      tl.to("#ring-stamp", { opacity: 1, duration: 0.3 }, 33.5);
+
+      // 5 The client signs in and pays
+      enter("#s5", 36);
+      rise("#s5 .side h2:first-child .line > span", 36.4);
+      fade("#n5a", 37);
+      tl.fromTo("#ph-code", { y: 220 }, { y: 0, duration: 1.1, ease: out }, 36.3);
+      for (let i = 0; i < 6; i++) type("#code-" + (i + 1), 37.4 + i * 0.16, 0.02);
+      type("#code-7", 38.5, 0.02);
+      tl.fromTo("#ph-pay", { y: 1040 }, { y: 0, duration: 1.1, ease: out }, 38.9);
+      rise("#h5b .line > span", 39.6);
+      hide("#n5a", 39.6);
+      fade("#n5b", 40);
+      tl.fromTo("#due", { y: 0 }, { y: -498, duration: 1.1, ease: io }, 40.2);
+      tap("#tap-pay", 41.5);
+      tl.fromTo("#paid", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: io }, 42.6);
+
+      // 6 The build
+      enter("#s6", 46);
+      rise("#s6 h2 .line > span", 46.4);
+      tl.fromTo("#s6 .door", { y: 760 }, { y: 0, duration: 1.1, ease: out, stagger: 1.1 }, 46.7);
+      document.querySelectorAll("#s6 .door").forEach((d, i) => fade(d.children, 47.2 + i * 1.1, 0.12));
+
+      // 7 Close. The last frame says "Concept project"
+      enter("#s7", 54);
+      tl.fromTo("#s7 .photo img", { scale: 1.12 }, { scale: 1, duration: 6, ease: "power1.out" }, 54);
+      rise("#s7 h1 .line > span", 54.4, 0.14);
+      fade("#s7 .url, #s7 .by, #s7 .concept", 55, 0.15);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
