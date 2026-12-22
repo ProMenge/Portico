@@ -39,7 +39,7 @@ export function Photo({
 const COVERS: Record<string, { id: PhotoId; alt: string }> = {
   Operations: { id: "journal-operations", alt: "A dark file box of pink index cards with one orange card standing taller" },
   Security: { id: "journal-security", alt: "Three brass keys resting on a pink envelope" },
-  Billing: { id: "journal-billing", alt: "An orange envelope with three coins on it, beside a pink envelope" },
+  Billing: { id: "journal-billing", alt: "An orange and a pink envelope, both sealed, with a few coins where they overlap" },
 };
 
 export function coverFor(topic: string) {

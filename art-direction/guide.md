@@ -18,7 +18,7 @@ All images are AI-generated for a concept project.
 - CGI gloss, HDR, lens flare, floating paper.
 
 ## Checking a candidate
-Reject it for: lettering, bent verticals, impossible folds, an empty niche, or a paper colour from
+Reject it for: lettering, bent verticals, an envelope whose flap is both open and closed, other impossible folds, an empty niche, or a paper colour from
 outside the palette. Compare it with the approved images: same photographer?
 
 ## How prompts work

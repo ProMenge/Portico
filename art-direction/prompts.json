@@ -5,8 +5,8 @@
       "id": "home-hero",
       "aspect": "3:4",
       "use": "Home: hero",
-      "seed": 282735989,
-      "prompt": "One tall round-topped arched niche set into a dark aubergine purple wall, centred, painted hot tangerine orange #fa9442 inside. Inside the niche stands a neat stack of paper envelopes in candy pink #ffa6d9, tangerine orange and soft lilac #bfabcc, one candy pink envelope standing upright on top.",
+      "seed": 45434557,
+      "prompt": "One tall round-topped arched niche set into a dark aubergine purple wall, centred, with generous empty wall around it, painted hot tangerine orange #fa9442 inside. On the floor of the niche lies a neat stack of closed rectangular paper envelopes in tangerine orange, candy pink #ffa6d9 and soft lilac #bfabcc. Leaning upright against the back wall on top of the stack, one closed candy pink envelope seen flat from the back: a plain horizontal rectangle with its triangular flap folded down and sealed, the point of the flap at the centre.",
       "grade": [
         {
           "hue": 250,
@@ -15,6 +15,14 @@
           "sat": 0.62,
           "val": 1,
           "minSat": 0.1
+        },
+        {
+          "hue": 350,
+          "width": 16,
+          "shift": -22,
+          "sat": 1.12,
+          "val": 1.02,
+          "minSat": 0.12
         }
       ]
     },
@@ -63,14 +71,14 @@
       "id": "journal-billing",
       "aspect": "3:2",
       "use": "Journal: covers for Billing",
-      "seed": 1135379937,
-      "prompt": "One sealed tangerine orange envelope lying flat on a dark aubergine purple table, with a small neat stack of plain blank round metal coins on top of it, next to one pale pink envelope. Seen from slightly above.",
+      "seed": 155844839,
+      "prompt": "A dark aubergine purple tabletop seen from directly above. Two closed rectangular envelopes lie flat, slightly overlapping, one tangerine orange #fa9442 and one candy pink #ffa6d9, each a simple rectangle with a sealed triangular flap. Three plain silver coins rest on the orange envelope.",
       "grade": [
         {
-          "hue": 332,
+          "hue": 320,
           "width": 24,
-          "shift": -6,
-          "sat": 1.45,
+          "shift": 6,
+          "sat": 1,
           "val": 1.03,
           "minSat": 0.06
         }

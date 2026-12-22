@@ -48,9 +48,9 @@ export default async function HomePage() {
         <Photo
           id="home-hero"
           className="pt-hero__photo"
-          alt="An orange arched niche in a plum wall, holding a stack of envelopes with one pink envelope open on top"
+          alt="An orange arched niche in a plum wall, with a closed pink envelope standing on a small stack of coloured envelopes"
           sizes="(min-width: 960px) 47vw, 100vw"
-          position="50% 42%"
+          position="50% 50%"
           preload
         />
       </section>
