@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Portico: run the practice, not the inbox</title>
+    <title>Portico: a client portal for small service firms</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); font-weight: 400; }
@@ -18,18 +18,23 @@
       .line { display: block; overflow: hidden; padding: 0.06em 0.05em 0.24em 0; margin-bottom: -0.3em; white-space: nowrap; }
       .line > span { display: block; }
       h1, h2 { font-family: "Gloock", serif; font-weight: 400; letter-spacing: -0.02em; }
-      h2 { font-size: 92px; line-height: 1.04; }
-      .side { position: absolute; left: 96px; top: 150px; width: 640px; }
-      .note { position: absolute; left: 96px; bottom: 96px; width: 430px; font-size: 32px; line-height: 1.32; text-wrap: balance; }
+      h1 { font-size: 132px; line-height: 1.02; }
+      h2 { font-size: 84px; line-height: 1.05; }
       .on-color { color: var(--night); }
-      .brand { display: flex; align-items: center; gap: 18px; font-family: "Gloock", serif; font-size: 52px; }
-      .arch { width: 38px; height: 46px; border-radius: 19px 19px 0 0; background: var(--orange); position: relative; }
-      .arch::after { content: ""; position: absolute; left: 12px; bottom: 0; width: 14px; height: 24px; border-radius: 7px 7px 0 0; background: var(--night); }
-
-      #s3 h2 { font-size: 80px; }
+      .side { position: absolute; left: 96px; top: 182px; width: 560px; }
+      .side h2 { margin-top: 44px; }
+      .time { display: inline-block; padding: 10px 28px; border-radius: 99px; background: var(--night); color: var(--text); font-size: 40px; font-weight: 600; }
+      .note { position: absolute; left: 96px; bottom: 183px; width: 510px; font-size: 40px; line-height: 1.28; text-wrap: balance; }
+      .brand { position: absolute; left: 96px; top: 84px; display: flex; align-items: center; gap: 18px; font-family: "Gloock", serif; font-size: 60px; }
+      .arch { width: 42px; height: 52px; border-radius: 21px 21px 0 0; background: var(--orange); position: relative; }
+      .arch::after { content: ""; position: absolute; left: 14px; bottom: 0; width: 14px; height: 26px; border-radius: 7px 7px 0 0; background: var(--night); }
+      .photo { position: absolute; right: 0; top: 0; width: 760px; height: 1080px; overflow: hidden; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .concept { position: absolute; left: 96px; bottom: 84px; font-size: 34px; color: var(--muted); }
+      .pill { display: inline-block; padding: 10px 26px; margin-right: 18px; border-radius: 99px; background: var(--pale); color: var(--night); font-weight: 600; }
 
       /* Screens: content is laid out in the app's own CSS pixels, then scaled */
-      .stage { position: absolute; left: 624px; top: 150px; width: 1200px; height: 750px; border-radius: 20px; overflow: hidden; background: var(--night); }
+      .stage { position: absolute; left: 680px; top: 182px; width: 1144px; height: 715px; border-radius: 20px; overflow: hidden; background: var(--night); }
       .cam { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
       .cam img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
       .crop { position: absolute; overflow: hidden; }
@@ -40,42 +45,83 @@
       .pan > img:not(.typed) { display: block; position: absolute; left: 0; top: 0; width: 390px; }
       .typed { position: absolute; }
       .tap { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(250, 148, 66, 0.55); border: 2px solid #fff; opacity: 0; }
-      .ring { position: absolute; border: 3px solid var(--orange); border-radius: 14px; opacity: 0; }
+      .ring { position: absolute; border: 4px solid var(--orange); border-radius: 14px; opacity: 0; }
       .cover { position: absolute; background: var(--pale); transform-origin: right; }
 
-      #s1 .photo, #s7 .photo { position: absolute; right: 0; top: 0; width: 810px; height: 1080px; overflow: hidden; }
-      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      #s1 .brand, #s7 .brand { position: absolute; left: 96px; top: 84px; }
-      #s1 h1 { position: absolute; left: 96px; top: 290px; font-size: 138px; line-height: 1.02; color: var(--pink); }
-      #s1 .lead { position: absolute; left: 96px; top: 770px; width: 850px; font-size: 38px; line-height: 1.32; }
-      .concept { position: absolute; left: 96px; bottom: 84px; font-size: 28px; color: var(--muted); }
-      .pill { display: inline-block; padding: 8px 20px; margin-right: 16px; border-radius: 99px; background: var(--pale); color: var(--night); font-weight: 600; }
+      #s1 h1 { position: absolute; left: 96px; top: 300px; color: var(--pink); }
 
-      #s6 h2 { position: absolute; left: 96px; top: 84px; color: var(--pink); }
-      .door { position: absolute; top: 330px; width: 408px; height: 654px; border-radius: 204px 204px 20px 20px; padding: 236px 36px 0; }
-      .door b { display: block; font-family: "Gloock", serif; font-weight: 400; font-size: 64px; }
-      .door p { margin-top: 20px; font-size: 32px; line-height: 1.32; text-wrap: balance; }
+      /* The problem: illustrations, not app screens */
+      #s2 h2 { position: absolute; left: 96px; top: 120px; font-size: 108px; color: var(--plum); }
+      #s2 li { position: absolute; left: 96px; width: 760px; list-style: none; font-size: 46px; line-height: 1.22; padding-left: 44px; }
+      #s2 li::before { content: ""; position: absolute; left: 0; top: 10px; width: 24px; height: 34px; border-radius: 12px 12px 0 0; background: var(--orange); }
+      .mess { position: absolute; padding: 32px 36px; border-radius: 20px; font-size: 38px; line-height: 1.25; }
+      .mess b { display: block; font-weight: 600; }
+      .mess .r { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--plum); }
 
-      #s7 h1 { position: absolute; left: 96px; top: 270px; font-size: 138px; line-height: 1.02; color: var(--pink); }
-      #s7 .url { position: absolute; left: 96px; top: 640px; padding: 22px 40px; border-radius: 99px; background: var(--orange); color: var(--night); font-size: 38px; font-weight: 600; white-space: nowrap; }
-      #s7 .by { position: absolute; left: 96px; top: 770px; font-size: 32px; }
+      .door { position: absolute; border-radius: 204px 204px 20px 20px; width: 408px; }
+      #s3 h1 { position: absolute; left: 96px; top: 84px; font-size: 116px; }
+      #s3 .door { top: 440px; height: 556px; padding: 190px 36px 0; text-align: center; }
+      #s3 .door b { display: block; font-family: "Gloock", serif; font-weight: 400; font-size: 72px; line-height: 1; }
+      #s3 .door p { margin-top: 26px; font-size: 40px; line-height: 1.25; text-wrap: balance; }
+
+      #s4 h1 { position: absolute; left: 96px; top: 300px; color: var(--plum); }
+
+      #s9 h2 { position: absolute; left: 96px; top: 84px; font-size: 108px; color: var(--pink); }
+      #s9 .row { position: absolute; left: 96px; width: 740px; height: 100px; border-top: 2px solid #5c3a57; font-size: 42px; line-height: 98px; white-space: nowrap; }
+      #s9 .row i { position: absolute; left: 0; top: -2px; width: 100%; height: 4px; background: var(--orange); transform-origin: left; }
+      #s9 .stack { position: absolute; left: 96px; bottom: 84px; font-size: 34px; color: var(--muted); }
+      #s9 .stage { left: 900px; top: 262px; width: 928px; height: 580px; box-shadow: 0 0 0 2px #5c3a57; }
+      #s9 .stage > div { position: absolute; inset: 0; overflow: hidden; }
+      #s9 .stage img { position: absolute; left: 0; top: 0; width: 928px; height: 580px; }
+      #s9 .stage .zoom img { transform-origin: 0 0; }
+      #s9 .stage .mini { width: 330px; height: auto; border: 8px solid var(--deep); border-radius: 40px; top: 40px; }
+
+      #s10 h1 { position: absolute; left: 96px; top: 270px; color: var(--pink); }
+      #s10 .url { position: absolute; left: 96px; top: 630px; padding: 24px 44px; border-radius: 99px; background: var(--orange); color: var(--night); font-size: 46px; font-weight: 600; white-space: nowrap; }
+      #s10 .by { position: absolute; left: 96px; top: 780px; font-size: 40px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080" data-fps="30">
-      <section id="s1" class="clip" data-start="0" data-duration="6.7" data-track-index="0">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="86" data-width="1920" data-height="1080" data-fps="30">
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="86" data-track-index="5" data-volume="1"></audio>
+
+      <section id="s1" class="clip" data-start="0" data-duration="6.2" data-track-index="0">
         <div class="photo"><img src="assets/home-hero.webp" alt="" /></div>
         <div class="brand"><i class="arch"></i>Portico</div>
-        <h1><span class="line"><span>Run the</span></span><span class="line"><span>practice,</span></span><span class="line"><span>not the inbox.</span></span></h1>
-        <p class="lead">Requests, clients and fixed-fee payments in one portal for small service firms.</p>
-        <div class="concept"><span class="pill">Concept project</span>Fictional firm, sample data, AI-generated images</div>
+        <h1><span class="line"><span>A client portal</span></span><span class="line"><span>for small</span></span><span class="line"><span>service firms.</span></span></h1>
+        <div class="concept"><span class="pill">Concept project</span>Fictional firm, sample data</div>
       </section>
 
-      <section id="s2" class="clip" data-start="6" data-duration="10.7" data-track-index="1">
+      <section id="s2" class="clip" data-start="5.5" data-duration="11.4" data-track-index="1">
         <div class="bg" style="background: var(--pale)"></div>
-        <div class="side on-color" style="width: 900px"><h2 style="font-size: 138px; color: var(--plum)"><span class="line"><span>A client</span></span><span class="line"><span>asks.</span></span></h2></div>
-        <p class="note on-color" style="width: 620px">A bakery owner needs a lease reviewed before Friday. The form takes about two minutes.</p>
-        <div class="phone" style="left: 1180px"><div class="screen"><div class="pan" id="form">
+        <h2><span class="line"><span>Small firms run on</span></span><span class="line"><span>scattered messages.</span></span></h2>
+        <ul class="on-color">
+          <li style="top: 470px">Requests arrive by email, chat and phone.</li>
+          <li style="top: 640px">Prices live in a spreadsheet.</li>
+          <li style="top: 756px">Someone has to chase every payment.</li>
+        </ul>
+        <div class="mess on-color" style="left: 990px; top: 350px; width: 540px; background: #fff"><b>Re: Re: lease question</b>Did you see my last email?</div>
+        <div class="mess" style="left: 1450px; top: 520px; width: 390px; background: var(--plum)">Hi! Any news on my request?</div>
+        <div class="mess on-color" style="left: 950px; top: 575px; width: 430px; background: var(--lilac)"><b>Missed call</b>09:12, no message</div>
+        <div class="mess" style="left: 1040px; top: 780px; width: 450px; background: var(--night)"><b>prices_final_v7</b><div class="r"><span>Lease review</span><span>$ ???</span></div></div>
+        <div class="mess on-color" style="left: 1545px; top: 720px; width: 300px; background: var(--orange)"><b>To do</b>Chase the unpaid invoice</div>
+      </section>
+
+      <section id="s3" class="clip" data-start="16.2" data-duration="7" data-track-index="0">
+        <div class="bg" style="background: var(--night)"></div>
+        <h1 style="color: var(--pink)"><span class="line"><span>Portico keeps the whole</span></span><span class="line"><span>job in one place.</span></span></h1>
+        <div class="door on-color" style="left: 96px; background: var(--orange)"><b>Ask</b><p>The client sends a request</p></div>
+        <div class="door on-color" style="left: 536px; background: var(--pink)"><b>Read</b><p>AI writes a short summary</p></div>
+        <div class="door on-color" style="left: 976px; background: var(--lilac)"><b>Price</b><p>You set a fixed fee</p></div>
+        <div class="door" style="left: 1416px; background: var(--plum)"><b>Paid</b><p>The client pays by card</p></div>
+      </section>
+
+      <section id="s4" class="clip" data-start="22.5" data-duration="8.7" data-track-index="1">
+        <div class="bg" style="background: var(--pale)"></div>
+        <div class="side"><span class="time">08:45</span></div>
+        <h1><span class="line"><span>A client sends</span></span><span class="line"><span>a request.</span></span></h1>
+        <p class="note on-color" style="width: 860px">A bakery owner needs a lease checked before Friday. The form works on any phone.</p>
+        <div class="phone" style="left: 1240px"><div class="screen"><div class="pan" id="form">
           <img src="assets/shots/form-blank.jpg" alt="" data-layout-allow-overflow />
           <img class="typed" id="form-1" src="assets/shots/typed/form-1.jpg" alt="" style="left: 46px; top: 402px; width: 200px; height: 34px" />
           <img class="typed" id="form-2" src="assets/shots/typed/form-2.jpg" alt="" style="left: 46px; top: 507px; width: 220px; height: 34px" />
@@ -91,26 +137,27 @@
         </div></div></div>
       </section>
 
-      <section id="s3" class="clip" data-start="16" data-duration="11.7" data-track-index="0">
+      <section id="s5" class="clip" data-start="30.5" data-duration="12.2" data-track-index="0">
         <div class="bg" style="background: var(--orange)"></div>
-        <div class="side on-color"><h2><span class="line"><span>Summarised</span></span><span class="line"><span>and sorted</span></span><span class="line"><span>before</span></span><span class="line"><span>anyone</span></span><span class="line"><span>opens it.</span></span></h2></div>
-        <p class="note on-color" id="n3a">The request lands at the top of the ledger.</p>
-        <p class="note on-color" id="n3b">Claude writes the summary and sets category and urgency.</p>
-        <div class="stage"><div class="cam" id="cam3">
+        <div class="side on-color"><span class="time">08:50</span><h2><span class="line"><span>The owner</span></span><span class="line"><span>finds it</span></span><span class="line"><span>summarised.</span></span></h2></div>
+        <p class="note on-color" id="n5a">New requests land at the top of one list.</p>
+        <p class="note on-color" id="n5b">AI writes the summary, the category and the urgency.</p>
+        <div class="stage"><div class="cam" id="cam5">
           <div id="ledger" class="bg"><img src="assets/shots/admin-after.jpg" alt="" /><i class="ring" id="ring-row" style="left: 58px; top: 644px; width: 1324px; height: 70px"></i>
             <div class="crop" id="old-rows" style="left: 49px; top: 643px; width: 1342px; height: 257px"><img src="assets/shots/admin-before.jpg" alt="" style="left: -49px; top: -643px" /></div>
+            <img id="before" src="assets/shots/admin-before.jpg" alt="" style="clip-path: inset(0 0 257px 0)" />
             <i class="tap" id="tap-row" style="left: 300px; top: 679px"></i></div>
-          <div id="detail" class="bg"><img src="assets/shots/request-pending.jpg" alt="" /><div id="read" class="bg"><img src="assets/shots/request-read.jpg" alt="" />
-            <i class="cover" style="left: 72px; top: 499px; width: 660px; height: 39px"></i><i class="cover" style="left: 72px; top: 538px; width: 660px; height: 37px"></i><i class="cover" style="left: 72px; top: 575px; width: 660px; height: 41px"></i><i class="cover" style="left: 72px; top: 624px; width: 660px; height: 32px"></i></div></div>
+          <div id="detail" class="bg"><img src="assets/shots/request-read.jpg" alt="" />
+            <i class="cover" style="left: 72px; top: 499px; width: 660px; height: 39px"></i><i class="cover" style="left: 72px; top: 538px; width: 660px; height: 37px"></i><i class="cover" style="left: 72px; top: 575px; width: 660px; height: 41px"></i><i class="cover" style="left: 72px; top: 624px; width: 660px; height: 32px"></i></div>
         </div></div>
       </section>
 
-      <section id="s4" class="clip" data-start="27" data-duration="9.7" data-track-index="1">
+      <section id="s6" class="clip" data-start="42" data-duration="9.2" data-track-index="1">
         <div class="bg" style="background: var(--lilac)"></div>
-        <div class="side on-color"><h2><span class="line"><span>Priced in</span></span><span class="line"><span>one step.</span></span></h2></div>
-        <p class="note on-color" id="n4a">Set a fixed fee and send it.</p>
-        <p class="note on-color" id="n4b">The status moves to Awaiting payment.</p>
-        <div class="stage"><div class="cam" id="cam4">
+        <div class="side on-color"><span class="time">10:15</span><h2><span class="line"><span>The owner</span></span><span class="line"><span>sets a price</span></span><span class="line"><span>in one step.</span></span></h2></div>
+        <p class="note on-color" id="n6a">Type a fixed fee and send it. No invoice to draft.</p>
+        <p class="note on-color" id="n6b">The status changes and the client can pay right away.</p>
+        <div class="stage"><div class="cam" id="cam6">
           <img src="assets/shots/request-read.jpg" alt="" />
           <i id="hint" style="position: absolute; left: 912px; top: 602px; width: 120px; height: 34px; background: var(--field)"></i>
           <div class="crop" id="price" style="left: 912px; top: 602px; width: 60px; height: 34px"><img src="assets/shots/request-price.jpg" alt="" style="left: -912px; top: -602px" /></div>
@@ -120,11 +167,11 @@
         </div></div>
       </section>
 
-      <section id="s5" class="clip" data-start="36" data-duration="10.7" data-track-index="0">
+      <section id="s7" class="clip" data-start="50.5" data-duration="11.7" data-track-index="0">
         <div class="bg" style="background: var(--plum)"></div>
-        <div class="side"><h2><span class="line"><span>Two-step</span></span><span class="line"><span>sign-in.</span></span></h2><h2 id="h5b" style="margin-top: 24px; color: var(--pink)"><span class="line"><span>Paid by</span></span><span class="line"><span>card.</span></span></h2></div>
-        <p class="note" id="n5a">Clients see only their own requests.</p>
-        <p class="note" id="n5b">Checkout runs on Stripe, in test mode. A signed webhook marks it Paid.</p>
+        <div class="side"><span class="time">15:20</span><h2><span class="line"><span>The client</span></span><span class="line"><span>signs in</span></span><span class="line"><span>and pays.</span></span></h2></div>
+        <p class="note" id="n7a">A two-step code protects the account.</p>
+        <p class="note" id="n7b">Status and payment in one place, with no email chain.</p>
         <div class="phone" id="ph-code" style="left: 780px"><div class="screen">
           <div class="pan" id="code"><img src="assets/shots/code-blank.jpg" alt="" data-layout-allow-overflow />
           <img class="typed" id="code-1" src="assets/shots/typed/code-1.jpg" alt="" style="left: 26px; top: 427px; width: 32px; height: 40px" />
@@ -139,16 +186,40 @@
           <div class="crop" id="paid" style="left: 0; top: 0; width: 390px; height: 780px"><img src="assets/shots/portal-paid.jpg" alt="" style="left: 0; top: 0; width: 390px" data-layout-allow-overflow /></div></div></div>
       </section>
 
-      <section id="s6" class="clip" data-start="46" data-duration="8.7" data-track-index="1">
-        <div class="bg" style="background: var(--night)"></div>
-        <h2><span class="line"><span>Built end to end.</span></span></h2>
-        <div class="door on-color" style="left: 96px; background: var(--orange)"><b>Next.js</b><p>Public site, client area and admin in one app, on Vercel.</p></div>
-        <div class="door" style="left: 536px; background: var(--plum)"><b>Supabase</b><p>Postgres with row-level security, sign-in and two-step codes.</p></div>
-        <div class="door on-color" style="left: 976px; background: var(--lilac)"><b>Stripe</b><p>Checkout in test mode, confirmed by a signed webhook.</p></div>
-        <div class="door on-color" style="left: 1416px; background: var(--pink)"><b>Claude</b><p>Summary, category and urgency, checked against a schema.</p></div>
+      <section id="s8" class="clip" data-start="61.5" data-duration="8.2" data-track-index="1">
+        <div class="bg" style="background: var(--pink)"></div>
+        <div class="side on-color"><span class="time">17:30</span><h2><span class="line"><span>The owner</span></span><span class="line"><span>sees what</span></span><span class="line"><span>is paid.</span></span></h2></div>
+        <p class="note on-color" id="n8a">Today's $1,200 is already in the monthly total.</p>
+        <p class="note on-color" id="n8b">One list shows who paid and who still has to.</p>
+        <div class="stage"><div class="cam" id="cam8">
+          <img src="assets/shots/admin-after.jpg" alt="" />
+          <img id="evening" src="assets/shots/admin-evening.jpg" alt="" />
+          <i class="ring" id="ring-sum" style="left: 722px; top: 229px; width: 336px; height: 256px; border-radius: 24px"></i>
+          <i class="ring" id="ring-status" style="left: 1194px; top: 646px; width: 190px; height: 290px"></i>
+        </div></div>
       </section>
 
-      <section id="s7" class="clip" data-start="54" data-duration="6" data-track-index="0">
+      <section id="s9" class="clip" data-start="69" data-duration="11.7" data-track-index="0">
+        <div class="bg" style="background: var(--night)"></div>
+        <h2><span class="line"><span>What I built</span></span></h2>
+        <div class="row" style="top: 262px"><i></i><span>Brand and interface design</span></div>
+        <div class="row" style="top: 362px"><i></i><span>Public website and journal</span></div>
+        <div class="row" style="top: 462px"><i></i><span>Client area with two-step sign-in</span></div>
+        <div class="row" style="top: 562px"><i></i><span>Admin for requests and articles</span></div>
+        <div class="row" style="top: 662px"><i></i><span>Card payments, in test mode</span></div>
+        <div class="row" style="top: 762px"><i></i><span>AI summaries of every request</span></div>
+        <div class="stage">
+          <div><img src="assets/shots/home.jpg" alt="" /></div>
+          <div><img src="assets/shots/journal.jpg" alt="" /></div>
+          <div style="background: var(--lilac)"><img class="mini" src="assets/shots/code-blank.jpg" alt="" style="left: 100px" data-layout-allow-overflow /><img class="mini" src="assets/shots/portal-list.jpg" alt="" style="left: 498px" data-layout-allow-overflow /></div>
+          <div><img src="assets/shots/editor.jpg" alt="" /></div>
+          <div style="background: var(--pale)"><img class="mini" src="assets/shots/portal-due.jpg" alt="" style="left: 100px; top: -500px" data-layout-allow-overflow /><img class="mini" src="assets/shots/portal-paid.jpg" alt="" style="left: 498px" data-layout-allow-overflow /></div>
+          <div class="zoom"><img src="assets/shots/request-read.jpg" alt="" style="transform: translate(-24px, -330px) scale(1.72)" data-layout-allow-overflow /></div>
+        </div>
+        <div class="stack">Next.js, Supabase, Stripe, Claude and Vercel</div>
+      </section>
+
+      <section id="s10" class="clip" data-start="80" data-duration="6" data-track-index="1">
         <div class="bg" style="background: var(--night)"></div>
         <div class="photo"><img src="assets/request-door.webp" alt="" /></div>
         <div class="brand"><i class="arch"></i>Portico</div>
@@ -165,96 +236,127 @@
       const rise = (sel, at, stagger = 0.1) => tl.fromTo(sel, { yPercent: 125 }, { yPercent: 0, duration: 1, ease: out, stagger }, at);
       const fade = (sel, at, stagger = 0) => tl.fromTo(sel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger }, at);
       const hide = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3, ease: "power1.in" }, at);
+      const swap = (a, b, at) => { hide(a, at); fade(b, at + 0.35); };
       const tap = (sel, at) => {
         tl.fromTo(sel, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, at);
         tl.to(sel, { scale: 0.75, duration: 0.12 }, at + 0.4);
         tl.to(sel, { scale: 1.7, opacity: 0, duration: 0.35, ease: "power2.out" }, at + 0.52);
       };
+      const wipe = (sel, at) => tl.fromTo(sel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: io }, at);
       // Each scene slides over the last one, which stays put underneath
-      const enter = (id, at) => { gsap.set(id, { zIndex: Number(id.slice(2)) }); tl.fromTo(id, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: io }, at); };
+      const enter = (id, at) => { gsap.set(id, { zIndex: Number(id.slice(2)) }); wipe(id, at); };
       // Camera: put app point (x, y) in the middle of the stage at a given scale, without leaving the screen
-      const view = (scale, x, y) => ({ scale, x: Math.min(0, Math.max(1200 - 1440 * scale, 600 - x * scale)), y: Math.min(0, Math.max(750 - 900 * scale, 375 - y * scale)) });
-      const wide = view(1200 / 1440, 0, 0);
+      const W = 1144, H = 715;
+      const view = (scale, x, y) => ({ scale, x: Math.min(0, Math.max(W - 1440 * scale, W / 2 - x * scale)), y: Math.min(0, Math.max(H - 900 * scale, H / 2 - y * scale)) });
+      const wide = view(W / 1440, 0, 0);
+      const move = (id, v, at, duration = 1.2) => tl.to(id, { ...v, duration, ease: io }, at);
       // Typing: crops of the filled-in capture, uncovered in steps over the blank one
       const type = (id, at, dur) => tl.fromTo(id, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: `steps(${Math.max(1, Math.round(dur * 26))})` }, at);
+      tl.set("#cam5, #cam6, #cam8", wide, 0);
 
-      // 1 Opening. The first frame already says "Concept project"
-      tl.fromTo("#s1 .photo img", { scale: 1.2 }, { scale: 1, duration: 6.7, ease: "power1.out" }, 0);
-      fade("#s1 .lead", 0.6);
+      // 1 What it is. The first frame is complete, so it works as a thumbnail
+      tl.fromTo("#s1 .photo img", { scale: 1.2 }, { scale: 1, duration: 6.2, ease: "power1.out" }, 0);
 
-      // 2 A client asks
-      enter("#s2", 6);
-      rise("#s2 h2 .line > span", 6.4);
-      fade("#s2 .note", 7);
-      tl.fromTo("#s2 .phone", { y: 220 }, { y: 0, duration: 1.1, ease: out }, 6.3);
-      tl.fromTo("#form", { y: 0 }, { y: -290, duration: 0.8, ease: io }, 7.4);
-      type("#form-1", 8.1, 0.5);
-      type("#form-2", 8.7, 0.6);
-      type("#form-3", 9.4, 0.6);
-      tl.to("#form", { y: -660, duration: 0.9, ease: io }, 10);
-      type("#form-4", 10.5, 0.04);
-      for (let i = 0; i < 5; i++) type("#form-" + (5 + i), 11.0 + i * 0.62, 0.62);
-      type("#form-10", 14.1, 0.3);
-      tap("#tap-send", 14.7);
+      // 2 The problem
+      enter("#s2", 5.5);
+      rise("#s2 h2 .line > span", 5.9);
+      const mess = gsap.utils.toArray("#s2 .mess"), tilt = [-4, 5, 3, -3, 6];
+      [7.3, 7.9, 8.5, 10.2, 12.4].forEach((t, i) => tl.fromTo(mess[i], { y: -260, rotation: tilt[i] * 3, opacity: 0 }, { y: 0, rotation: tilt[i], opacity: 1, duration: 0.8, ease: "back.out(1.3)" }, t));
+      [7.1, 9.9, 12.1].forEach((t, i) => fade("#s2 li:nth-child(" + (i + 1) + ")", t));
+      tl.to(mess, { x: (i) => [-14, 16, -18, 10, 14][i], rotation: (i) => tilt[i] * 1.6, duration: 2.6, ease: "sine.inOut" }, 13.6);
 
-      // 3 The ledger and the note that writes itself
-      enter("#s3", 16);
-      rise("#s3 h2 .line > span", 16.4, 0.08);
-      fade("#n3a", 17);
-      tl.set("#cam3", wide, 0);
-      tl.to("#cam3", { ...view(1.3, 460, 740), duration: 1.2, ease: io }, 17);
-      tl.fromTo("#old-rows", { y: 0 }, { y: 72, duration: 0.7, ease: io }, 18.2);
-      tl.to("#ring-row", { opacity: 1, duration: 0.3 }, 18.8);
-      tap("#tap-row", 19.7);
-      tl.fromTo("#detail", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 20.5);
-      tl.to("#cam3", { ...view(1.3, 456, 480), duration: 1.2, ease: io }, 20.5);
-      hide("#n3a", 20.6);
-      fade("#n3b", 21);
-      tl.fromTo("#read", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 22);
-      document.querySelectorAll("#read .cover").forEach((c, i) => tl.fromTo(c, { scaleX: 1 }, { scaleX: 0, duration: 0.75, ease: "none" }, 22.4 + i * 0.75));
+      // 3 The answer, on the first drum beat
+      enter("#s3", 16.2);
+      rise("#s3 h1 .line > span", 16.6);
+      tl.fromTo("#s3 .door", { y: 660 }, { y: 0, duration: 1, ease: out, stagger: 0.7 }, 17.2);
 
-      // 4 The price
-      enter("#s4", 27);
-      rise("#s4 h2 .line > span", 27.4);
-      fade("#n4a", 28);
-      tl.set("#cam4", wide, 0);
+      // 4 08:45 The client writes
+      enter("#s4", 22.5);
+      fade("#s4 .time", 22.9);
+      rise("#s4 h1 .line > span", 23);
+      fade("#s4 .note", 23.6);
+      tl.fromTo("#s4 .phone", { y: 220 }, { y: 0, duration: 1.1, ease: out }, 22.8);
+      ["#form-1", "#form-2", "#form-3"].forEach((id, i) => type(id, 23.9 + i * 0.4, 0.4));
+      tl.fromTo("#form", { y: -290 }, { y: -660, duration: 0.8, ease: io }, 25.1);
+      type("#form-4", 25.6, 0.04);
+      for (let i = 0; i < 5; i++) type("#form-" + (5 + i), 26 + i * 0.5, 0.5);
+      type("#form-10", 28.5, 0.25);
+      tap("#tap-send", 29.1);
+
+      // 5 08:50 The owner reads the summary
+      enter("#s5", 30.5);
+      fade("#s5 .time", 30.9);
+      rise("#s5 h2 .line > span", 31);
+      fade("#n5a", 31.6);
+      move("#cam5", view(1.2, 460, 740), 32.3);
+      tl.to("#before", { opacity: 0, duration: 0.3 }, 33.5);
+      tl.fromTo("#old-rows", { y: 0 }, { y: 72, duration: 0.7, ease: io }, 33.5);
+      tl.to("#ring-row", { opacity: 1, duration: 0.3 }, 34.1);
+      tap("#tap-row", 35);
+      tl.fromTo("#detail", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 35.8);
+      move("#cam5", view(1.24, 456, 500), 35.8);
+      swap("#n5a", "#n5b", 36);
+      document.querySelectorAll("#detail .cover").forEach((c, i) => tl.fromTo(c, { scaleX: 1 }, { scaleX: 0, duration: 0.7, ease: "none" }, 36.8 + i * 0.75));
+
+      // 6 10:15 The price
+      enter("#s6", 42);
+      fade("#s6 .time", 42.4);
+      rise("#s6 h2 .line > span", 42.5);
+      fade("#n6a", 43.1);
       tl.set("#hint, #priced", { opacity: 0 }, 0);
-      tl.to("#cam4", { ...view(1.7, 1140, 590), duration: 1.1, ease: io }, 27.9);
-      tl.set("#hint", { opacity: 1 }, 29.3);
-      tl.fromTo("#price", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "steps(4)" }, 29.3);
-      tap("#tap-price", 30.4);
-      tl.to("#priced", { opacity: 1, duration: 0.35 }, 31.1);
-      hide("#n4a", 31.1);
-      fade("#n4b", 31.5);
-      tl.to("#cam4", { ...wide, duration: 1.2, ease: io }, 32.4);
-      tl.to("#ring-stamp", { opacity: 1, duration: 0.3 }, 33.5);
+      move("#cam6", view(1.7, 1140, 590), 42.9);
+      tl.set("#hint", { opacity: 1 }, 44.4);
+      tl.fromTo("#price", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "steps(4)" }, 44.4);
+      tap("#tap-price", 45.5);
+      tl.to("#priced", { opacity: 1, duration: 0.2 }, 46.2);
+      swap("#n6a", "#n6b", 46.4);
+      move("#cam6", view(1.24, 456, 440), 47.4);
+      tl.to("#ring-stamp", { opacity: 1, duration: 0.3 }, 48.6);
 
-      // 5 The client signs in and pays
-      enter("#s5", 36);
-      rise("#s5 .side h2:first-child .line > span", 36.4);
-      fade("#n5a", 37);
-      tl.fromTo("#ph-code", { y: 220 }, { y: 0, duration: 1.1, ease: out }, 36.3);
-      for (let i = 0; i < 6; i++) type("#code-" + (i + 1), 37.4 + i * 0.16, 0.02);
-      type("#code-7", 38.5, 0.02);
-      tl.fromTo("#ph-pay", { y: 1040 }, { y: 0, duration: 1.1, ease: out }, 38.9);
-      rise("#h5b .line > span", 39.6);
-      hide("#n5a", 39.6);
-      fade("#n5b", 40);
-      tl.fromTo("#due", { y: 0 }, { y: -498, duration: 1.1, ease: io }, 40.2);
-      tap("#tap-pay", 41.5);
-      tl.fromTo("#paid", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: io }, 42.6);
+      // 7 15:20 The client pays
+      enter("#s7", 50.5);
+      fade("#s7 .time", 50.9);
+      rise("#s7 h2 .line > span", 51);
+      fade("#n7a", 51.6);
+      tl.fromTo("#ph-code", { y: 220 }, { y: 0, duration: 1.1, ease: out }, 50.8);
+      for (let i = 0; i < 6; i++) type("#code-" + (i + 1), 52 + i * 0.18, 0.02);
+      type("#code-7", 53.2, 0.02);
+      tl.fromTo("#ph-pay", { y: 1040 }, { y: 0, duration: 1.1, ease: out }, 53.7);
+      swap("#n7a", "#n7b", 54.4);
+      tl.fromTo("#due", { y: 0 }, { y: -498, duration: 1.2, ease: io }, 55.4);
+      tap("#tap-pay", 57);
+      wipe("#paid", 58.1);
 
-      // 6 The build
-      enter("#s6", 46);
-      rise("#s6 h2 .line > span", 46.4);
-      tl.fromTo("#s6 .door", { y: 760 }, { y: 0, duration: 1.1, ease: out, stagger: 1.1 }, 46.7);
-      document.querySelectorAll("#s6 .door").forEach((d, i) => fade(d.children, 47.2 + i * 1.1, 0.12));
+      // 8 17:30 The end of the day
+      enter("#s8", 61.5);
+      fade("#s8 .time", 61.9);
+      rise("#s8 h2 .line > span", 62, 0.08);
+      fade("#n8a", 62.6);
+      move("#cam8", view(1.24, 890, 357), 62.4, 1);
+      tl.fromTo("#evening", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 63.6);
+      tl.to("#ring-sum", { opacity: 1, duration: 0.3 }, 63.9);
+      hide("#ring-sum", 65.7);
+      move("#cam8", wide, 65.8);
+      tl.to("#ring-status", { opacity: 1, duration: 0.3 }, 67);
+      swap("#n8a", "#n8b", 65.8);
 
-      // 7 Close. The last frame says "Concept project"
-      enter("#s7", 54);
-      tl.fromTo("#s7 .photo img", { scale: 1.12 }, { scale: 1, duration: 6, ease: "power1.out" }, 54);
-      rise("#s7 h1 .line > span", 54.4, 0.14);
-      fade("#s7 .url, #s7 .by, #s7 .concept", 55, 0.15);
+      // 9 What was built
+      enter("#s9", 69);
+      rise("#s9 h2 .line > span", 69.4);
+      fade("#s9 .stack", 70);
+      const shots = document.querySelectorAll("#s9 .stage > div");
+      document.querySelectorAll("#s9 .row").forEach((r, i) => {
+        const t = 69.8 + i * 1.55;
+        fade(r, t);
+        tl.fromTo(r.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: io }, t + 0.1);
+        wipe(shots[i], t);
+      });
+
+      // 10 Close. The last frame says "Concept project"
+      enter("#s10", 80);
+      tl.fromTo("#s10 .photo img", { scale: 1.12 }, { scale: 1, duration: 6, ease: "power1.out" }, 80);
+      rise("#s10 h1 .line > span", 80.4, 0.14);
+      fade("#s10 .url, #s10 .by, #s10 .concept", 81, 0.15);
 
       window.__timelines["main"] = tl;
     </script>
