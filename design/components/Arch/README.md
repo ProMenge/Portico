@@ -1,7 +1,7 @@
 # Arch
 
-The Portico motif: a frame whose top corners use `radius-arch`, so tall blocks read as doorways. Group them in `.pt-colonnade` at uneven heights for heroes and section breaks.
+The Portico motif: a frame whose top corners use `radius-arch`, so tall blocks read as doorways and niches.
 
-- Fills: `verdigris`, `ochre`, `stone`, or `--outline` (`line-strong` border) for empty states.
-- Up to four arches in one colonnade; never more than one colonnade per screen.
-- Pure shape: no icons, photos or text inside an arch. Content may overlap one (a floating card) but never sits in it.
+- An arch holds **a photo or a flat colour, never both**, and never text or icons.
+- Most photos already contain an arched niche. Show those in a plain rectangle: no arch inside an arch.
+- Fills: `plum` (default), `--orange`, `--pink`, `--lilac`, or `--outline` for empty states.

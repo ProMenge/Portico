@@ -8,7 +8,10 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "demo-users": "node --env-file=.env.local scripts/create-demo-users.mjs"
+    "demo-users": "node --env-file=.env.local scripts/create-demo-users.mjs",
+    "images:local": "node scripts/generate-local.mjs",
+    "images:review": "node scripts/build-review.mjs",
+    "images:pick": "node scripts/pick-images.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -26,6 +29,7 @@
     "@types/node": "22.10.2",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "sharp": "0.35.6",
     "supabase": "^3.5.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3"

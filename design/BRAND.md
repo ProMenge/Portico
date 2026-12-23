@@ -1,55 +1,59 @@
-Portico is an operations portal for small service firms: law practices, agencies and consultancies. It is a **concept project**: the product and every business in it are fictional. The look borrows from the thing it is named after, a columned entrance: limestone and oxidised copper, arch-topped frames, ledger-like lists, and an assistant that writes in the margin rather than chatting.
+Portico is an operations portal for small service firms: law practices, agencies and consultancies. It is a **concept project**: the product and every business in it are fictional, and its photos are AI-generated. The name means a columned entrance, the place where people arrive. The identity, **Plum**, takes that literally: coloured paper in arched niches on a dark plum wall, and an interface in the colours of the paper.
 
 ## Voice
 
 - Plain, calm, specific. Short sentences. Speak to the firm as "you"; the product does not say "I".
-- Sentence case everywhere except `label`-style eyebrows and stamps, which are uppercase.
+- Sentence case everywhere. No uppercase labels.
 - No exclamation marks, no emoji, no "AI-powered". The assistant is "the assistant" and its output is "Read by the assistant".
-- Real copy: "Run the practice, not the inbox." · "Tell us what you need and we will reply within a business day." · "Not summarised yet."
-- Numbers are exact and in `mono`: "REQ-0142", "18 Dec 09:12", "$1,200".
+- Numbers are exact: "REQ-0142", "18 Dec, 09:12", "$1,200".
 
 ## Colour
 
-- Every page sits on `ground`; cards, the ledger and forms are `paper` with a `line` border and `shadow-1`; headers and selected rows are `stone`.
-- Text is `ink`; secondary text `ink-muted`. Both pass 4.5:1 on `ground`, `paper` and `stone` in Day and Night.
-- `verdigris` is the brand: the one primary button per view, links, active nav, and done/paid. Text on it is `on-verdigris`.
-- `ochre` belongs to the assistant and to "New": the marginalia mark, highlights (`ochre-soft`), new stamps. It is never used for text.
-- `slate` means in progress; `brick` means danger or failure, always with a word.
-- Two themes: **Day** (default) and **Night**, following `prefers-color-scheme` with a manual toggle. Night lightens `verdigris`, so its text flips to dark `on-verdigris`.
-- Focus is a 2px solid `focus` outline with a 2px offset on every interactive element.
+The five colours come from Sanzo Wada's *A Dictionary of Color Combinations*. Each has one job.
+
+| Colour | Job |
+| --- | --- |
+| `orange` | The one primary action per view, the logo, the assistant's mark, and New |
+| `pink` | In review; headlines at night |
+| `lilac` | Awaiting payment; neutral notices |
+| `plum` | Paid; headlines by day |
+| `rust-fill` (terracotta, darkened for white text) | Payment failed |
+
+- They are fills. Text on orange, pink, lilac and `pale` is `on-color` in both themes; text on plum and rust is `on-plum`.
+- Text uses `ink`, `ink-muted`, `accent` (headlines, links, current page) and `rust` (errors, always with a word).
+- `pale` is for the assistant and for the request form. It stays pale in both themes, so what the assistant wrote is always easy to find. Use `.pt-pale` (or `.pt-fill--orange`, `--pink`, `--lilac`), which switches the text and control colours inside it.
+- Two themes, **Day** (pale pink) and **Night** (plum), follow the system setting, with a manual toggle. Photos do not change.
+- Every text pair passes 4.5:1, and control borders and the focus ring pass 3:1, in both themes.
 
 ## Type
 
-- `display` is Newsreader (variable, optical size), for headlines, metric numerals, article titles and the assistant's italic `marginalia`.
-- `sans` is Hanken Grotesk for interface and body text; `mono` is IBM Plex Mono for references, times and money. All three are on Google Fonts (load with `next/font/google`).
-- Scale: `display-xl` 56 (40 on mobile) · `display-lg` 40 · `display-md` 28 · `title` 18/600 · `body` 16 · `body-sm` 14 · `label` 12 uppercase · `mono` 13.
-- Body copy never goes below 16px; inputs are always 16px.
+- **Gloock** for headlines, figures and article titles. One weight, no italic. Never under 28px, except the wordmark.
+- **Figtree** for everything else, 400, 500 and 600. Numbers in lists use tabular figures (`pt-mono`).
+- Scale: `display-hero` 56–124 (home only) · `display-xl` 44–80 · `display-lg` 38–56 · `display-md` 28–38 · `title` 20/600 · `body` 17 · `body-sm` 15. Interface text does not go below 15px; only the concept banner is 13px.
 
 ## Space, shape, depth
 
-- 4px base: `space-1` 4 · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-6` 24 · `space-8` 32 · `space-12` 48 · `space-16` 64 · `space-24` 96.
-- Mobile first: page gutter `space-4`, card padding `space-4`; from 640px both grow to `space-6`/`space-8`. Marketing sections breathe at `space-16` (mobile) and `space-24` (desktop).
-- Corners: `radius-xs` for stamps, `radius-sm` for controls, `radius-md` for cards. `radius-arch` is the signature: top corners only, on tall frames (see Arch).
-- Depth is borders first. `shadow-1` only under cards on `ground`; `shadow-2` only for floating layers.
+- 4px base, tokens `space-1` to `space-24`. The page gutter grows from 20 to 48px.
+- Corners: `radius-sm` 14 for inputs, `radius-md` 20 for cards and photos, pills for buttons and stamps.
+- Depth is colour, not lines or shadows: a card is `paper` on `ground`. `shadow-2` only for floating layers.
+
+## Photography
+
+- Paper on a plum wall. Rules in `art-direction/guide.md`; every image is AI-generated and the site says so.
+- Public pages, the request form and sign-in only. The portal and admin have no photos.
+- One photo per section, `radius-md` corners, except the home hero, which runs to the edge of the page.
+- No text over a photo, except on the tall photo beside a form, where it sits on the darkened lower part. The alt text says what is in the picture.
 
 ## Motion
 
-- One curve, `cubic-bezier(.2,.7,.2,1)`; 160ms for hovers and colour, 420ms for entrances.
-- Entrances rise 8px and fade in, staggered 50ms with `pt-rise` and `--i`. Only on first paint of a page, never on data refresh.
-- Hover on forward buttons nudges the arrow 3px. Nothing loops, bounces or parallaxes.
-- Under `prefers-reduced-motion: reduce` every animation and transition is off and elements render in place.
+- One curve, `cubic-bezier(.2,.7,.2,1)`; 160ms for hovers, 420ms for entrances (8px rise, 50ms stagger, first paint only).
+- Nothing loops, bounces or parallaxes. Everything is off under `prefers-reduced-motion: reduce`.
 
 ## Iconography
 
-- No icon library is part of the brand. Use words first. Where an icon is needed in the app, use Lucide at 1.5px stroke, 20px, in `currentColor`, and flag it in review.
-- Two drawn marks exist, both inline SVG: the wordmark's arch-with-doorway (fill `verdigris`) and the assistant's small solid arch (fill `ochre`).
-- No emoji, ever.
-
-## Components
-
-Components are plain CSS classes in `components/bundle.css` (prefix `pt-`), meant to be ported to React Server Components in the Next.js app: Button, Field (with TOTP code), Stamp, Ledger, Marginalia, Metric, Arch, ArticleCard, Nav. HomeScreen and AdminScreen are direction screens, not components.
+- No icon library. Words first. Two drawn marks: the wordmark's doorway and the assistant's small solid arch.
 
 ## Always
 
-- The concept banner (`.pt-concept`) is on every page.
+- The concept banner (`.pt-concept`) is on every page and says that data is sample data and images are AI-generated.
 - Sample people and businesses are invented; emails use `example.com`.

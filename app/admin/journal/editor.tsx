@@ -19,20 +19,20 @@ export function ArticleEditor({ article, saved }: { article?: Article; saved?: s
           <Banner tone="ok">{saved === "publish" ? "Published. It's live in the Journal." : saved === "unpublish" ? "Moved back to drafts." : "Draft saved."}</Banner>
         )}
         <Field label="Title" htmlFor="title">
-          <input id="title" name="title" className="pt-input font-display text-[22px]" required defaultValue={article?.title} />
+          <input id="title" name="title" className="pt-input font-display text-[28px] leading-9" required defaultValue={article?.title} />
         </Field>
         <Field label="Standfirst" htmlFor="dek" hint="One sentence under the title.">
           <input id="dek" name="dek" className="pt-input" maxLength={240} defaultValue={article?.dek ?? ""} />
         </Field>
-        <Field label="Body" htmlFor="body" hint={`Markdown: ## headings, **bold**, lists, > quotes. ${words} words · ~${Math.max(1, Math.round(words / 220))} min read.`}>
-          <textarea id="body" name="body" className="pt-input min-h-[420px] font-mono text-[14px] leading-6"
+        <Field label="Body" htmlFor="body" hint={`Markdown: ## headings, **bold**, lists, > quotes. ${words} words, about ${Math.max(1, Math.round(words / 220))} min read.`}>
+          <textarea id="body" name="body" className="pt-input min-h-[420px] font-mono text-[15px] leading-6"
             value={body} onChange={(e) => setBody(e.target.value)} />
         </Field>
       </div>
       <aside className="grid content-start gap-4 lg:sticky lg:top-6 lg:self-start">
         <div className="pt-card grid gap-4">
           <div className="flex items-center justify-between">
-            <p className="pt-eyebrow">Status</p>
+            <h2 className="title m-0">Status</h2>
             <DraftStamp published={!!article?.published} />
           </div>
           <Field label="Topic" htmlFor="topic">
@@ -49,7 +49,7 @@ export function ArticleEditor({ article, saved }: { article?: Article; saved?: s
               </>
             ) : (
               <>
-                <Button name="intent" value="publish" arrow disabled={pending}>Publish</Button>
+                <Button name="intent" value="publish" disabled={pending}>Publish</Button>
                 <Button name="intent" value="save" variant="secondary" disabled={pending}>Save draft</Button>
               </>
             )}

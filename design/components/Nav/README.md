@@ -2,6 +2,7 @@
 
 The public top bar and the concept banner above it.
 
-- `.pt-concept` (ink bar, `mono` 12px) is on EVERY page, public and private: "Concept project · fictional business, sample data". Do not remove it.
-- `.pt-nav`: wordmark (arch-and-doorway mark in `verdigris` + "Portico" in Newsreader 22px), links from 760px up, one primary small button. On mobile the links fold into a "Menu" quiet button opening a sheet with `shadow-2`.
-- The current page link is `verdigris` with a 2px underline at 6px offset.
+- `.pt-concept` is on EVERY page, public and private, always dark: "Concept project · fictional business, sample data · images are AI-generated". Do not remove it.
+- `.pt-nav`: wordmark (orange doorway, "Portico" in Gloock 26px), links from 760px up, one small primary button. On mobile the links fold into a "Menu" button that opens a sheet.
+- On the home page from 960px the bar takes only the copy column, so the photo reaches the banner; its button is hidden because the hero has the same one.
+- The current page link is `accent` with a 2px underline.

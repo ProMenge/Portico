@@ -39,9 +39,17 @@ export function RequestForm({ siteKey, nonce, defaultService, defaultEmail }: {
         </Field>
       </div>
 
-      <Field label="Company" htmlFor="company" hint="Optional.">
-        <input className="pt-input" id="company" name="company" autoComplete="organization" defaultValue={v.company} />
-      </Field>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field label="Company" htmlFor="company" hint="Optional.">
+          <input className="pt-input" id="company" name="company" autoComplete="organization" defaultValue={v.company} />
+        </Field>
+        <Field label="Rough budget" htmlFor="budget" hint="Helps us suggest the right scope.">
+          <select className="pt-input pt-select" id="budget" name="budget" defaultValue={v.budget ?? ""}>
+            <option value="">Prefer not to say</option>
+            {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
+          </select>
+        </Field>
+      </div>
 
       <fieldset className="m-0 grid gap-2 border-0 p-0">
         <legend className="pt-field__label mb-2">What kind of work?</legend>
@@ -56,15 +64,8 @@ export function RequestForm({ siteKey, nonce, defaultService, defaultEmail }: {
         {e.service && <span className="pt-field__error">{e.service}</span>}
       </fieldset>
 
-      <Field label="Rough budget" htmlFor="budget" hint="Helps us suggest the right scope.">
-        <select className="pt-input pt-select" id="budget" name="budget" defaultValue={v.budget ?? ""}>
-          <option value="">Prefer not to say</option>
-          {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
-        </select>
-      </Field>
-
       <Field label="What do you need?" htmlFor="message" error={e.message} hint="Plain words are fine. Mention any deadline.">
-        <textarea className="pt-input" id="message" name="message" rows={6} required minLength={20} maxLength={4000}
+        <textarea className="pt-input" id="message" name="message" rows={5} required minLength={20} maxLength={4000}
           defaultValue={v.message} {...aria("message")} />
       </Field>
 
@@ -76,10 +77,10 @@ export function RequestForm({ siteKey, nonce, defaultService, defaultEmail }: {
       <Turnstile siteKey={siteKey} nonce={nonce} resetKey={state.attempt} />
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" arrow disabled={pending} aria-disabled={pending}>
+        <Button type="submit" disabled={pending} aria-disabled={pending}>
           {pending ? "Sending…" : "Send request"}
         </Button>
-        <p className="m-0 text-[14px] leading-[22px] text-ink-muted">
+        <p className="m-0 body-sm flex-1 basis-60 text-ink-muted">
           Concept project: requests go to a demo database, and nobody will reply.
         </p>
       </div>

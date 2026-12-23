@@ -23,14 +23,14 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
         <input className="pt-input" id="password" name="password" type="password" required minLength={8}
           autoComplete={mode === "login" ? "current-password" : "new-password"} />
       </Field>
-      <Button type="submit" arrow disabled={pending}>
+      <Button type="submit" disabled={pending}>
         {pending ? "One moment…" : mode === "login" ? "Sign in" : "Create account"}
       </Button>
       <p className="m-0 text-[15px] text-ink-muted">
         {mode === "login" ? (
-          <>New here? <Link className="text-verdigris" href="/signup">Create a client account</Link></>
+          <>New here? <Link className="text-accent" href="/signup">Create a client account</Link></>
         ) : (
-          <>Already have an account? <Link className="text-verdigris" href="/login">Sign in</Link></>
+          <>Already have an account? <Link className="text-accent" href="/login">Sign in</Link></>
         )}
       </p>
     </form>

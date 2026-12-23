@@ -17,7 +17,7 @@ export function Ledger({ rows, hrefBase, selectedId }: { rows: LedgerRow[]; href
       <div className="pt-ledger" role="table" aria-label="Requests">
         <div className="pt-ledger__head" role="row">
           <span role="columnheader">Ref</span>
-          <span role="columnheader">Request · client</span>
+          <span role="columnheader">Request</span>
           <span role="columnheader">Received</span>
           <span role="columnheader">Status</span>
         </div>

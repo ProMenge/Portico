@@ -25,8 +25,7 @@ export default async function SecurityPage() {
   return (
     <div className="grid max-w-2xl gap-8">
       <div>
-        <p className="pt-eyebrow">Account</p>
-        <h1 className="display-lg mt-2 mb-2">Security</h1>
+        <h1 className="display-lg mt-0 mb-2">Security</h1>
         <p className="m-0 text-ink-muted">Signed in as <span className="pt-mono">{viewer?.email}</span></p>
       </div>
       <Card className="grid gap-4">
@@ -37,7 +36,7 @@ export default async function SecurityPage() {
               A 6-digit code from an authenticator app, asked for each time you sign in.
             </p>
           </div>
-          {factors.length ? <span className="pt-stamp pt-stamp--done">On</span> : <span className="pt-stamp pt-stamp--draft">Off</span>}
+          {factors.length ? <span className="pt-stamp pt-stamp--paid">On</span> : <span className="pt-stamp pt-stamp--draft">Off</span>}
         </div>
         {factors.length ? (
           <ul className="m-0 grid list-none gap-2 border-t border-line p-0 pt-4">
@@ -56,7 +55,7 @@ export default async function SecurityPage() {
             ))}
           </ul>
         ) : (
-          <ButtonLink href="/mfa?next=/portal/security" className="justify-self-start" arrow>Turn on</ButtonLink>
+          <ButtonLink href="/mfa?next=/portal/security" className="justify-self-start">Turn on</ButtonLink>
         )}
       </Card>
       <Banner tone="info">

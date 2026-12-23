@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Portico: cover image</title>
+    <style>
+      @font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-600.woff2") format("woff2"); font-weight: 600; }
+      * { margin: 0; box-sizing: border-box; }
+      body { position: relative; width: 1600px; height: 1200px; overflow: hidden; background: #fa9442; color: #2a1328; font: 600 34px "Figtree", sans-serif; }
+      .brand { position: absolute; left: 80px; top: 68px; display: flex; align-items: center; gap: 18px; font: 400 56px "Gloock", serif; }
+      .pill { position: absolute; right: 80px; top: 74px; padding: 12px 28px; border-radius: 99px; background: #2a1328; color: #fff2f9; }
+      h1 { position: absolute; left: 80px; top: 178px; font: 400 156px/1 "Gloock", serif; letter-spacing: -0.02em; }
+      .desk { position: absolute; left: 80px; top: 560px; width: 1180px; border-radius: 24px; }
+      .phone { position: absolute; left: 1110px; top: 430px; width: 410px; height: 860px; border: 12px solid #1d0b1c; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #fa9442; }
+      .phone img { width: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><svg width="42" height="50" viewBox="0 0 18 22"><path fill="#6b2e63" fill-rule="evenodd" d="M0 22V9a9 9 0 0 1 18 0v13zM6 22v-8a3 3 0 0 1 6 0v8z" /></svg>Portico</div>
+    <div class="pill">Concept project</div>
+    <h1>Run the practice,<br />not the inbox.</h1>
+    <img class="desk" src="assets/shots/admin-after.jpg" alt="" />
+    <div class="phone"><img src="assets/shots/portal-paid.jpg" alt="" /></div>
+  </body>
+</html>

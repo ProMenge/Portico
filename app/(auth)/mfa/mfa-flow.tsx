@@ -64,10 +64,9 @@ export function MfaFlow({ next, required }: { next: string; required: boolean })
       {mode === "enrol" ? (
         <>
           <div>
-            <p className="pt-eyebrow">{required ? "Required for staff" : "Recommended"}</p>
-            <h1 className="display-lg mt-3 mb-2">Turn on two-step verification</h1>
+            <h1 className="display-lg mt-0 mb-3">Turn on two-step verification</h1>
             <p className="m-0 text-ink-muted">
-              Scan this code with an authenticator app (1Password, Google Authenticator, Authy…), then enter the
+              {required && "Staff accounts must use it. "}Scan this code with an authenticator app (1Password, Google Authenticator, Authy…), then enter the
               6-digit code it shows.
             </p>
           </div>
@@ -77,23 +76,22 @@ export function MfaFlow({ next, required }: { next: string; required: boolean })
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={enrol.qr} alt="QR code for your authenticator app" width={180} height={180} className="rounded-sm bg-white p-2" />
               <details className="w-full text-center">
-                <summary className="cursor-pointer text-[14px] text-ink-muted">Can&rsquo;t scan? Enter the key by hand</summary>
-                <code className="pt-mono mt-2 block break-all rounded-xs bg-stone p-2">{enrol.secret}</code>
+                <summary className="cursor-pointer body-sm text-ink-muted">Can&rsquo;t scan? Enter the key by hand</summary>
+                <code className="pt-mono mt-2 block break-all rounded-sm bg-stone p-2">{enrol.secret}</code>
               </details>
             </div>
           )}
         </>
       ) : (
         <div>
-          <p className="pt-eyebrow">Two-step verification</p>
-          <h1 className="display-lg mt-3 mb-2">Enter your code</h1>
+          <h1 className="display-lg mt-0 mb-3">Enter your code</h1>
           <p className="m-0 text-ink-muted">Open your authenticator app and type the 6-digit code for Portico.</p>
         </div>
       )}
 
       {error && <Banner tone="error">{error}</Banner>}
       <OtpInput value={code} onChange={setCode} onComplete={submit} disabled={pending} />
-      <Button type="submit" arrow disabled={pending || code.length !== 6}>{pending ? "Checking…" : "Verify"}</Button>
+      <Button type="submit" disabled={pending || code.length !== 6}>{pending ? "Checking…" : "Verify"}</Button>
       {mode === "enrol" && !required && (
         <button type="button" className="pt-btn pt-btn--quiet justify-self-start" onClick={() => router.replace(next)}>
           Not now

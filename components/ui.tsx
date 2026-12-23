@@ -46,8 +46,8 @@ export function ButtonLink({
 const STAMP_TONE: Record<RequestStatus, string> = {
   new: "new",
   in_review: "review",
-  awaiting_payment: "review",
-  paid: "done",
+  awaiting_payment: "awaiting",
+  paid: "paid",
   done: "done",
   payment_failed: "failed",
 };
@@ -58,7 +58,7 @@ export function Stamp({ status }: { status: RequestStatus }) {
 
 export function DraftStamp({ published }: { published: boolean }) {
   return published ? (
-    <span className="pt-stamp pt-stamp--done">Published</span>
+    <span className="pt-stamp pt-stamp--paid">Published</span>
   ) : (
     <span className="pt-stamp pt-stamp--draft">Draft</span>
   );
@@ -124,11 +124,11 @@ export function Marginalia({ triage }: { triage: Triage }) {
     rate_limited: "Daily summary limit reached. Read the request below.",
   };
   return (
-    <div className="pt-margin">
+    <div className="pt-margin pt-pale p-5 sm:p-7">
       <span className="pt-margin__mark"><AssistantMark /> Read by the assistant</span>
       {triage.ai_state === "done" && triage.ai_summary ? (
         <>
-          <p className="pt-margin__text">{triage.ai_summary}</p>
+          <p className="pt-margin__text pt-margin__text--large">{triage.ai_summary}</p>
           <dl className="pt-margin__facts">
             <div><dt>Category</dt><dd>{triage.ai_category}</dd></div>
             {triage.ai_urgency && <div><dt>Urgency</dt><dd>{URGENCY[triage.ai_urgency]}</dd></div>}
@@ -153,42 +153,28 @@ export function Metric({
   label,
   value,
   delta,
-  tone,
   bars,
+  tint,
   i = 0,
 }: {
   label: string;
   value: string;
   delta?: string;
-  tone?: "up" | "down";
   bars?: number[];
+  tint?: "orange" | "pale" | "plum";
   i?: number;
 }) {
   const max = Math.max(1, ...(bars ?? [0]));
   return (
-    <div className="pt-card pt-metric pt-rise" style={{ "--i": i } as React.CSSProperties}>
-      <p className="pt-eyebrow">{label}</p>
+    <div className={cls("pt-card pt-metric pt-rise", tint && `pt-metric--${tint}`)} style={{ "--i": i } as React.CSSProperties}>
+      <p className="pt-metric__label">{label}</p>
       <span className="pt-metric__value">{value}</span>
-      {delta && <span className={cls("pt-metric__delta", tone && `pt-metric__delta--${tone}`)}>{delta}</span>}
+      {delta && <span className="pt-metric__delta">{delta}</span>}
       {bars && (
         <div className="pt-bars" aria-hidden="true">
           {bars.map((b, idx) => <span key={idx} style={{ height: `${Math.max(8, (b / max) * 100)}%` }} />)}
         </div>
       )}
-    </div>
-  );
-}
-
-export function Colonnade({ heights = [62, 100, 80], tones = ["", "ochre", "stone"] }: { heights?: number[]; tones?: string[] }) {
-  return (
-    <div className="pt-colonnade h-full" aria-hidden="true">
-      {heights.map((h, i) => (
-        <div
-          key={i}
-          className={cls("pt-arch pt-rise", tones[i] && `pt-arch--${tones[i]}`)}
-          style={{ aspectRatio: "auto", height: `${h}%`, "--i": i + 2 } as React.CSSProperties}
-        />
-      ))}
     </div>
   );
 }

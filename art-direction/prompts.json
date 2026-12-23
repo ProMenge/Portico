@@ -1,0 +1,105 @@
+{
+  "style": "Editorial still life photograph for a printed magazine, dark aubergine purple wall and surfaces, colour #291a2e. Rich saturated colour, soft directional light, fine film grain, 50 mm lens, straight verticals. Photorealistic. All paper is completely blank. No text, no letters, no logos, no people, no hands, no lamp.",
+  "images": [
+    {
+      "id": "home-hero",
+      "aspect": "3:4",
+      "use": "Home: hero",
+      "seed": 45434557,
+      "prompt": "One tall round-topped arched niche set into a dark aubergine purple wall, centred, with generous empty wall around it, painted hot tangerine orange #fa9442 inside. On the floor of the niche lies a neat stack of closed rectangular paper envelopes in tangerine orange, candy pink #ffa6d9 and soft lilac #bfabcc. Leaning upright against the back wall on top of the stack, one closed candy pink envelope seen flat from the back: a plain horizontal rectangle with its triangular flap folded down and sealed, the point of the flap at the centre.",
+      "grade": [
+        {
+          "hue": 250,
+          "width": 24,
+          "shift": 26,
+          "sat": 0.62,
+          "val": 1,
+          "minSat": 0.1
+        },
+        {
+          "hue": 350,
+          "width": 16,
+          "shift": -22,
+          "sat": 1.12,
+          "val": 1.02,
+          "minSat": 0.12
+        }
+      ]
+    },
+    {
+      "id": "services-niches",
+      "aspect": "21:9",
+      "use": "Services: one niche per service",
+      "seed": 3710212490,
+      "prompt": "Front view of exactly three identical tall round-topped arched niches in a row, set into a plain dark aubergine purple wall, evenly spaced across the frame, all evenly lit. The first niche is painted tangerine orange #fa9442 inside and holds a stack of tangerine orange envelopes. The second niche is painted candy pink #ffa6d9 inside and holds a stack of candy pink envelopes with one orange. The third niche is painted soft pale lilac #bfabcc inside and holds a stack of soft pale lilac envelopes. All three niches contain envelopes.",
+      "grade": [
+        {
+          "hue": 250,
+          "width": 24,
+          "shift": 26,
+          "sat": 0.62,
+          "val": 1,
+          "minSat": 0.1
+        }
+      ]
+    },
+    {
+      "id": "request-door",
+      "aspect": "3:4",
+      "use": "Request page: beside the form",
+      "seed": 261678079,
+      "prompt": "Close front view of a dark aubergine purple painted door with one horizontal brass letter slot in the centre. One tangerine orange paper envelope is halfway through the slot, sticking out towards the viewer."
+    },
+    {
+      "id": "journal-security",
+      "aspect": "3:2",
+      "use": "Journal: covers for Security",
+      "seed": 2772392411,
+      "prompt": "Two simple old brass keys on one ring lying on top of a closed pale pink envelope on a dark aubergine purple table, with a tangerine orange envelope partly underneath. Seen from slightly above.",
+      "grade": [
+        {
+          "hue": 332,
+          "width": 24,
+          "shift": -6,
+          "sat": 1.45,
+          "val": 1.03,
+          "minSat": 0.06
+        }
+      ]
+    },
+    {
+      "id": "journal-billing",
+      "aspect": "3:2",
+      "use": "Journal: covers for Billing",
+      "seed": 155844839,
+      "prompt": "A dark aubergine purple tabletop seen from directly above. Two closed rectangular envelopes lie flat, slightly overlapping, one tangerine orange #fa9442 and one candy pink #ffa6d9, each a simple rectangle with a sealed triangular flap. Three plain silver coins rest on the orange envelope.",
+      "grade": [
+        {
+          "hue": 320,
+          "width": 24,
+          "shift": 6,
+          "sat": 1,
+          "val": 1.03,
+          "minSat": 0.06
+        }
+      ]
+    },
+    {
+      "id": "journal-operations",
+      "aspect": "3:2",
+      "use": "Journal: covers for Operations",
+      "seed": 1464762677,
+      "prompt": "A neat upright row of blank pale pink index cards standing in a low open dark aubergine purple box, with one single tangerine orange card pulled up higher than the rest. dark aubergine purple background.",
+      "grade": [
+        {
+          "hue": 332,
+          "width": 24,
+          "shift": -6,
+          "sat": 1.45,
+          "val": 1.03,
+          "minSat": 0.06
+        }
+      ]
+    }
+  ]
+}
