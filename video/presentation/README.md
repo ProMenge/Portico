@@ -33,4 +33,5 @@ bash loop.sh                                      # 15-second loop, from the ful
 ```
 
 `cover.html` is the source of `cover.png`: open it at 1600×1200 and take a screenshot.
+`thumbnail.html` is the source of `thumbnail.png`, the 1280×720 YouTube thumbnail.
 `renders/` is not committed.
