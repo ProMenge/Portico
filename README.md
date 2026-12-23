@@ -11,7 +11,7 @@
 
 ![A request goes from the form to the ledger, gets a summary and a price, and is paid](docs/screenshots/loop.webp)
 
-*Fifteen seconds of the 60-second [presentation video](video/presentation/). Real screens, demo data.*
+*Fifteen seconds of the [presentation video](video/presentation/). Real screens, demo data.*
 
 ## What it does
 

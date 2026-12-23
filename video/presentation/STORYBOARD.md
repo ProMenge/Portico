@@ -1,17 +1,21 @@
 # Presentation video: storyboard
 
-Status: built in the Plum identity. 60 seconds, 1920×1080, 30 fps, no sound, readable without it. One HTML
-page rendered with HyperFrames. The app screens are captures of the real interface with demo data.
+An 86-second presentation for the Upwork portfolio, 1920×1080, 30 fps. It says what Portico is, why it
+exists and how a small firm uses it over one day. Quiet music, no voice-over, readable with the sound off.
 "Concept project" is on the first and last frames.
 
-| Time | Ground | Picture | On-screen line |
+| Time | Ground | Picture | Main line |
 |---|---|---|---|
-| 0–6 | Night | The hero photo: an arch and the day's post | Run the practice, not the inbox. |
-| 6–16 | Pale pink | Phone: the bakery owner fills in the request and sends it | A client asks. |
-| 16–27 | Orange | The request enters the ledger; the assistant's note appears line by line | Summarised and sorted before anyone opens it. |
-| 27–36 | Lilac | The admin sets $1,200; the status becomes Awaiting payment | Priced in one step. |
-| 36–46 | Plum | The client enters a code, opens the request, pays; it turns to Paid | Two-step sign-in. Paid by card. |
-| 46–54 | Night | Four doorways: Next.js, Supabase, Stripe, Claude | Built end to end. |
-| 54–60 | Night | The door photo and the site address | Concept project. Try it. |
+| 0–6 | Night | The hero photo | A client portal for small service firms. |
+| 6–16 | Pale pink | Loose emails, calls and a price sheet pile up | Small firms run on scattered messages. |
+| 16–23 | Night | Four doorways: ask, read, price, paid | Portico keeps the whole job in one place. |
+| 23–31 | Pale pink | 08:45. Phone: a bakery owner fills in the form | A client sends a request. |
+| 31–42 | Orange | 08:50. The request tops the list; the note appears line by line | The owner finds it summarised. |
+| 42–51 | Lilac | 10:15. $1,200 is sent; the status becomes Awaiting payment | The owner sets a price in one step. |
+| 51–62 | Plum | 15:20. A two-step code, the request, the payment | The client signs in and pays. |
+| 62–69 | Pink | 17:30. The monthly total goes from $3,050 to $4,250 | The owner sees what is paid. |
+| 69–80 | Night | Six parts of the work, each with its screen | What I built |
+| 80–86 | Night | The door photo and the site address | Concept project. Try it. |
 
-The 15-second loop is cut from the same render: request, ledger, note, price, paid.
+The problem is told as a common situation, with no figures or results claimed. The 15-second loop is cut from
+the same render, without sound.

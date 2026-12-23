@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Portico: YouTube thumbnail</title>
+    <style>
+      @font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-600.woff2") format("woff2"); font-weight: 600; }
+      * { margin: 0; box-sizing: border-box; }
+      body { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #2a1328; color: #fff2f9; font: 600 34px "Figtree", sans-serif; }
+      .brand { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 16px; font: 400 54px "Gloock", serif; }
+      h1 { position: absolute; left: 60px; top: 142px; font: 400 146px/0.96 "Gloock", serif; letter-spacing: -0.02em; color: #ffa6d9; white-space: nowrap; }
+      .pill { position: absolute; left: 64px; bottom: 44px; padding: 12px 28px; border-radius: 99px; background: #ffd9ee; color: #2a1328; }
+      .arch { position: absolute; left: 732px; top: 48px; width: 500px; height: 700px; border-radius: 250px 250px 0 0; background: #fa9442; }
+      .phone { position: absolute; left: 796px; top: 150px; width: 372px; height: 700px; border: 12px solid #1d0b1c; border-radius: 52px; overflow: hidden; background: #2a1328; }
+      .phone img { position: absolute; left: -12px; top: -226px; width: 372px; }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><svg width="40" height="49" viewBox="0 0 18 22"><path fill="#fa9442" fill-rule="evenodd" d="M0 22V9a9 9 0 0 1 18 0v13zM6 22v-8a3 3 0 0 1 6 0v8z" /></svg>Portico</div>
+    <h1>From first<br />request<br />to paid.</h1>
+    <div class="pill">Concept project</div>
+    <div class="arch"></div>
+    <div class="phone"><img src="assets/shots/portal-paid.jpg" alt="" /></div>
+  </body>
+</html>
